@@ -1,0 +1,67 @@
+# Houdt de Supabase-database van Barber Hudai wakker.
+#
+# - Elke dag: een kleine leesvraag naar de database, zodat het gratis plan
+#   het project nooit pauzeert (dat gebeurt na 7 dagen zonder gebruik).
+# - Elke run: is er al 50 dagen geen commit geweest, dan zet het taakje zelf
+#   een datum in .github/wakker.txt. Zo ziet GitHub activiteit en schakelt het
+#   dit geplande taakje nooit uit (dat gebeurt na 60 dagen stilte).
+# - Mislukt de leesvraag (bv. database toch gepauzeerd), dan mislukt de run
+#   en stuurt GitHub je een mail.
+#
+# Handmatig starten kan via Actions > "Supabase wakker houden" > Run workflow.
+
+name: Supabase wakker houden
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # elke dag rond 7u/8u Belgische tijd
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: supabase-wakker
+  cancel-in-progress: false
+
+jobs:
+  wakker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Database aanraken
+        run: |
+          set -euo pipefail
+          CONFIG=klanten/barber-hudai/config.js
+          URL=$(grep -o 'supabaseUrl: *"[^"]*"' "$CONFIG" | cut -d'"' -f2)
+          KEY=$(grep -o 'supabaseAnonKey: *"[^"]*"' "$CONFIG" | cut -d'"' -f2)
+          for poging in 1 2 3; do
+            CODE=$(curl -s -o antwoord.json -w '%{http_code}' \
+              -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+              "$URL/rest/v1/diensten?select=id&limit=1" || true)
+            echo "Poging $poging: HTTP $CODE"
+            if [ "$CODE" = "200" ]; then cat antwoord.json; echo; exit 0; fi
+            sleep 20
+          done
+          echo "::error::Supabase antwoordt niet (HTTP $CODE). Kijk in het Supabase-dashboard of het project gepauzeerd is en klik op Restore."
+          exit 1
+
+      - name: GitHub-taakje actief houden
+        run: |
+          set -euo pipefail
+          LAATSTE=$(git log -1 --format=%ct)
+          NU=$(date +%s)
+          DAGEN=$(( (NU - LAATSTE) / 86400 ))
+          echo "Laatste commit: $DAGEN dagen geleden"
+          if [ "$DAGEN" -ge 50 ]; then
+            date -u +"Laatst wakker gehouden: %Y-%m-%d %H:%M UTC" > .github/wakker.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/wakker.txt
+            git commit -m "Supabase wakker houden: activiteit om het taakje actief te houden"
+            git push
+          fi
