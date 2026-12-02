@@ -3,198 +3,171 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO: [GEMEENTE] invullen voor lokale vindbaarheid in Google -->
-  <title>Barber Hudai | Barbershop in [GEMEENTE]: knippen, fades &amp; baard</title>
-  <meta name="description" content="Barber Hudai in [GEMEENTE]: strakke fades, klassieke herensnitten en baardverzorging met de scheermes-finish. Boek je afspraak online of loop binnen.">
-  <meta name="theme-color" content="#0a0a0a">
+  <!-- TODO: [Gemeente] invullen voor lokale vindbaarheid in Google -->
+  <title>Barber Hudai | Barbershop in [Gemeente]</title>
+  <meta name="description" content="Barber Hudai in [Gemeente]: fades, herensnitten en baardverzorging met scheermes-afwerking. Bekijk prijzen en boek je afspraak.">
+  <meta name="theme-color" content="#111111">
   <link rel="icon" type="image/png" href="favicon.png">
   <meta property="og:title" content="Barber Hudai">
   <meta property="og:description" content="Fades, herensnitten en baardverzorging. Boek je afspraak.">
   <meta property="og:image" content="logo-rond.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <!-- Optioneel: foto van de zaak als achtergrond bovenaan
+  <style>:root { --hero-foto: url("fotos/zaak.jpg"); }</style> -->
 </head>
 <body>
 
   <nav class="nav">
     <div class="container">
-      <a href="#" class="logo"><img src="logo-wit.png" alt="HB Barber logo"><span>Barber Hudai</span></a>
-      <ul>
-        <li><a href="#prijzen">Prijzen</a></li>
-        <li><a href="#werk">Ons werk</a></li>
-        <li><a href="#over">Over</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <!-- TODO: link naar boekingssysteem (Salonized / Booksy / Treatwell) of tel: -->
-      <a href="#contact" class="knop">Boek afspraak</a>
+      <a href="#" class="logo"><img src="logo-rond.png" alt="">Barber Hudai</a>
+      <div class="nav-rechts">
+        <a href="#diensten">Diensten</a>
+        <a href="#uren">Uren</a>
+        <a href="#contact">Contact</a>
+        <!-- TODO: link naar boekingspagina (bv. Knipit) -->
+        <a href="#diensten" class="knop">Boek nu</a>
+      </div>
     </div>
   </nav>
 
   <header class="hero">
     <div class="container">
-      <div>
-        <span class="status" data-open-status></span>
-        <span class="label">Barbershop · [Gemeente]</span>
-        <h1>Vakmanschap in<br>elke snit.</h1>
-        <p class="lead">Strakke fades, klassieke herensnitten en baardverzorging afgewerkt met het scheermes. Bij Barber Hudai neem je plaats, ontspan je, en loop je buiten met een look die klopt.</p>
-        <div class="knoppen">
-          <a href="#contact" class="knop">Boek je afspraak</a>
-          <a href="#prijzen" class="knop rand">Bekijk prijzen</a>
-        </div>
-        <!-- TODO: echte cijfers invullen -->
-        <div class="feiten">
-          <div><strong>[X]+</strong><span>jaar ervaring</span></div>
-          <div><strong>5,0 ★</strong><span>op Google</span></div>
-          <div><strong>Walk-in</strong><span>welkom</span></div>
-        </div>
+      <img src="logo-rond.png" alt="HB Barber logo">
+      <h1>Barber Hudai</h1>
+      <p>Strakke fades, verzorgde baarden · [Gemeente]</p>
+      <span class="status" data-open-status></span>
+      <div class="knoppen">
+        <a href="#diensten" class="knop wit">Reserveer een moment</a>
+        <a href="#diensten" class="knop licht">Diensten &amp; prijzen</a>
       </div>
-      <img class="hero-logo" src="logo-rond.png" alt="Barber Hudai logo">
     </div>
   </header>
 
-  <section id="prijzen" class="vlak">
+  <section id="diensten">
     <div class="container">
-      <div class="kop">
-        <span class="label">Prijzen</span>
-        <h2>Diensten &amp; tarieven</h2>
-        <p>Elke behandeling start met een kort gesprek over wat je wilt. Daarna gaan we aan de slag.</p>
+      <div class="titel">
+        <h2>Diensten &amp; prijzen</h2>
+        <p>Vakwerk tot in het kleinste detail</p>
       </div>
-      <!-- TODO: prijzen checken met Hudai -->
-      <div class="prijzen">
-        <div>
-          <h3>Haar</h3>
-          <div class="item"><span class="naam">Herensnit<span class="info">knippen, wassen &amp; stylen</span></span><span class="lijn"></span><span class="prijs">€ 20</span></div>
-          <div class="item"><span class="naam">Skin fade<span class="info">met scheermes-afwerking</span></span><span class="lijn"></span><span class="prijs">€ 22</span></div>
-          <div class="item"><span class="naam">Tondeuse één lengte</span><span class="lijn"></span><span class="prijs">€ 15</span></div>
-          <div class="item"><span class="naam">Kinderen<span class="info">tot 12 jaar</span></span><span class="lijn"></span><span class="prijs">€ 15</span></div>
-        </div>
-        <div>
-          <h3>Baard &amp; combo's</h3>
-          <div class="item"><span class="naam">Baard trimmen &amp; contouren</span><span class="lijn"></span><span class="prijs">€ 12</span></div>
-          <div class="item"><span class="naam">Hot towel shave<span class="info">klassiek scheren met warme handdoek</span></span><span class="lijn"></span><span class="prijs">€ 20</span></div>
-          <div class="item"><span class="naam">Snit + baard</span><span class="lijn"></span><span class="prijs">€ 30</span></div>
-          <div class="item"><span class="naam">Het volledige pakket<span class="info">snit, baard, hot towel &amp; wenkbrauwen</span></span><span class="lijn"></span><span class="prijs">€ 40</span></div>
-        </div>
+      <!-- TODO: echte diensten/prijzen/duur van Hudai. "Boek"-links naar boekingspagina -->
+      <div class="diensten">
+        <div class="dienst"><h3>Herensnit</h3><span class="prijs">€20</span><span class="duur">30 min</span><a class="boek" href="#contact">Boek →</a></div>
+        <div class="dienst"><h3>Skin fade</h3><span class="prijs">€22</span><span class="duur">40 min</span><a class="boek" href="#contact">Boek →</a></div>
+        <div class="dienst"><h3>Baard trimmen</h3><span class="prijs">€12</span><span class="duur">20 min</span><a class="boek" href="#contact">Boek →</a></div>
+        <div class="dienst"><h3>Snit + baard</h3><span class="prijs">€30</span><span class="duur">50 min</span><a class="boek" href="#contact">Boek →</a></div>
+        <div class="dienst"><h3>Hot towel shave</h3><span class="prijs">€20</span><span class="duur">30 min</span><a class="boek" href="#contact">Boek →</a></div>
+        <div class="dienst"><h3>Kindersnit</h3><span class="prijs">€15</span><span class="duur">25 min</span><a class="boek" href="#contact">Boek →</a></div>
       </div>
-      <p class="noot">Betalen kan cash of met Bancontact.</p>
     </div>
   </section>
 
-  <section id="werk">
+  <section class="verhaal">
     <div class="container">
-      <div class="kop">
-        <span class="label">Ons werk</span>
-        <h2>Uit de stoel</h2>
-        <p>Een greep uit recente snitten. Meer op Instagram.</p>
-      </div>
-      <!-- TODO: echte foto's: style="background-image:url('fotos/1.jpg')" en de tekst weghalen -->
+      <div class="titel"><h2>Over de zaak</h2></div>
+      <!-- TODO: echt verhaal van Hudai -->
+      <p>Bij Barber Hudai draait alles om precisie en rust. Neem plaats, ontspan, en laat je knippen door iemand die oog heeft voor elk detail, van een scherpe skin fade tot een klassieke snit afgewerkt met het scheermes.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="titel"><h2>In de zaak</h2></div>
+      <!-- TODO: foto's: style="background-image:url('fotos/1.jpg')" en tekst weghalen -->
       <div class="galerij">
-        <div class="foto">Foto: fade</div>
-        <div class="foto">Foto: interieur zaak</div>
-        <div class="foto">Foto: baard</div>
-        <div class="foto">Foto: herensnit</div>
-      </div>
-      <div class="onder-galerij">
-        <!-- TODO: Instagram-link -->
-        <a href="https://www.instagram.com/" class="knop rand" target="_blank" rel="noopener">Volg ons op Instagram</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="over" class="vlak">
-    <div class="container over">
-      <!-- TODO: foto van Hudai aan het werk -->
-      <div class="foto">Foto van Hudai</div>
-      <div>
-        <span class="label">Over</span>
-        <h2>Hudai, de barber achter de stoel</h2>
-        <!-- TODO: echt verhaal met Hudai afstemmen -->
-        <p>Voor Hudai is barberen meer dan haar knippen: het is precisie, rust en een goed gesprek. Met jarenlange ervaring en oog voor detail zorgt hij ervoor dat elke klant de zaak verlaat met een frisse look en een goed gevoel.</p>
-        <p>Of je nu komt voor een scherpe skin fade, een klassieke snit of een verzorgde baard: je krijgt de tijd en aandacht die je verdient.</p>
-        <ul>
-          <li>Afwerking met het scheermes</li>
-          <li>Premium producten</li>
-          <li>Op afspraak of gewoon binnenlopen</li>
-        </ul>
+        <div class="foto">Foto 1</div>
+        <div class="foto">Foto 2</div>
+        <div class="foto">Foto 3</div>
+        <div class="foto">Foto 4</div>
+        <div class="foto">Foto 5</div>
+        <div class="foto">Foto 6</div>
       </div>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <div class="kop">
-        <span class="label">Reviews</span>
-        <h2>Wat klanten zeggen</h2>
-      </div>
-      <!-- TODO: VOORBEELDTEKSTEN. Vervangen door echte Google-reviews vóór de site live gaat -->
-      <div class="reviews">
-        <div class="review"><div class="sterren">★★★★★</div><p>"[Echte Google-review 1]"</p><div class="wie">[Naam], via Google</div></div>
-        <div class="review"><div class="sterren">★★★★★</div><p>"[Echte Google-review 2]"</p><div class="wie">[Naam], via Google</div></div>
-        <div class="review"><div class="sterren">★★★★★</div><p>"[Echte Google-review 3]"</p><div class="wie">[Naam], via Google</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="vlak">
-    <div class="container">
-      <div class="kop">
-        <span class="label">Bezoek ons</span>
-        <h2>Openingsuren &amp; contact</h2>
-      </div>
-      <div class="contact">
-        <div class="blok">
-          <h3>Openingsuren</h3>
-          <!-- TODO: echte uren. data-dag: 1=ma … 6=za, 0=zo. data-uren leeg = gesloten -->
-          <table class="uren">
-            <tr data-dag="1" data-uren=""><td>Maandag</td><td>Gesloten</td></tr>
-            <tr data-dag="2" data-uren="09:30-19:00"><td>Dinsdag</td><td>09:30 – 19:00</td></tr>
-            <tr data-dag="3" data-uren="09:30-19:00"><td>Woensdag</td><td>09:30 – 19:00</td></tr>
-            <tr data-dag="4" data-uren="09:30-19:00"><td>Donderdag</td><td>09:30 – 19:00</td></tr>
-            <tr data-dag="5" data-uren="09:30-19:00"><td>Vrijdag</td><td>09:30 – 19:00</td></tr>
-            <tr data-dag="6" data-uren="09:00-17:00"><td>Zaterdag</td><td>09:00 – 17:00</td></tr>
-            <tr data-dag="0" data-uren=""><td>Zondag</td><td>Gesloten</td></tr>
-          </table>
-        </div>
-        <div class="blok">
-          <h3>Contact</h3>
-          <!-- TODO: adres, telefoon, WhatsApp, Instagram -->
-          <ul class="contact-lijst">
-            <li>📍 [Straat nr], [Postcode] [Gemeente]</li>
-            <li>📞 <a href="tel:+32000000000">[Telefoonnummer]</a></li>
-            <li>💬 <a href="https://wa.me/32000000000">Afspraak via WhatsApp</a></li>
-            <li>📸 <a href="https://www.instagram.com/">@[instagram]</a></li>
-          </ul>
-          <div class="knoppen">
-            <a href="tel:+32000000000" class="knop">Bel voor afspraak</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Barber+Hudai" class="knop rand" target="_blank" rel="noopener">Route</a>
-          </div>
+      <div class="titel"><h2>De barber</h2></div>
+      <div class="team">
+        <div class="lid">
+          <!-- TODO: foto van Hudai: style="background-image:url('fotos/hudai.jpg')" -->
+          <div class="avatar" style="background-image:url('logo-rond.png')"></div>
+          <h3>Hudai</h3>
+          <div class="rol">Eigenaar &amp; barber</div>
+          <p>[Korte tekst over Hudai: ervaring, specialiteit, wat hem typeert.]</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="cta">
+  <section id="uren">
     <div class="container">
-      <img src="logo-wit.png" alt="">
-      <h2>Tijd voor een frisse snit?</h2>
-      <p>Boek je plek of loop gewoon binnen.</p>
-      <a href="tel:+32000000000" class="knop">Boek je afspraak</a>
+      <div class="titel"><h2>Openingstijden</h2></div>
+      <div class="uren-kaart">
+        <!-- TODO: echte uren. data-dag: 1=ma … 6=za, 0=zo. Gesloten dagen mogen weg of data-uren="" -->
+        <table class="uren">
+          <tr data-dag="2" data-uren="09:30-19:00"><td>dinsdag</td><td>09:30 — 19:00</td></tr>
+          <tr data-dag="3" data-uren="09:30-19:00"><td>woensdag</td><td>09:30 — 19:00</td></tr>
+          <tr data-dag="4" data-uren="09:30-19:00"><td>donderdag</td><td>09:30 — 19:00</td></tr>
+          <tr data-dag="5" data-uren="09:30-19:00"><td>vrijdag</td><td>09:30 — 19:00</td></tr>
+          <tr data-dag="6" data-uren="09:00-17:00"><td>zaterdag</td><td>09:00 — 17:00</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="titel">
+        <h2>Even bellen of mailen?</h2>
+        <p>We staan graag voor je klaar</p>
+      </div>
+      <!-- TODO: telefoon en WhatsApp invullen -->
+      <div class="snel-contact">
+        <a href="tel:+32000000000" class="knop">📞 Bellen</a>
+        <a href="https://wa.me/32000000000" class="knop">💬 WhatsApp</a>
+      </div>
+      <!-- TODO: gratis formulierdienst (bv. Formspree) koppelen: action="https://formspree.io/f/JOUW-ID" -->
+      <form class="formulier" action="#" method="POST">
+        <div><label for="naam">Je naam *</label><input id="naam" name="naam" placeholder="Je naam" required></div>
+        <div><label for="onderwerp">Onderwerp</label>
+          <select id="onderwerp" name="onderwerp">
+            <option>Algemene vraag</option><option>Boekingsvraag</option><option>Feedback</option><option>Overig</option>
+          </select>
+        </div>
+        <div><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="jij@email.com"></div>
+        <div><label for="tel">Telefoon</label><input id="tel" name="telefoon" type="tel" placeholder="+32 4..."></div>
+        <div class="vol"><label for="bericht">Bericht *</label><textarea id="bericht" name="bericht" placeholder="Je bericht..." required></textarea></div>
+        <label class="akkoord vol"><input type="checkbox" required> Ik ga akkoord met het bewaren en gebruiken van mijn gegevens om op dit bericht te antwoorden.</label>
+        <div class="vol"><button class="knop" type="submit">Bericht versturen</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="titel"><h2>Vind ons</h2></div>
+      <!-- TODO: in q= het echte adres zetten -->
+      <div class="kaart-blok">
+        <iframe src="https://maps.google.com/maps?q=Barber%20Hudai&z=15&output=embed" loading="lazy" title="Kaart Barber Hudai"></iframe>
+      </div>
+      <p class="adres">[Straat nr], [Postcode] [Gemeente]</p>
     </div>
   </section>
 
   <footer>
     <div class="container">
-      <span>© <span data-jaar></span> Barber Hudai</span>
-      <span>Website door [jouw naam]</span>
+      <img src="logo-rond.png" alt="">
+      <div class="merk">Barber Hudai</div>
+      <!-- TODO: echte social links -->
+      <div class="links"><a href="https://www.instagram.com/">Instagram</a><a href="https://www.tiktok.com/">TikTok</a></div>
+      <div>© <span data-jaar></span> Barber Hudai</div>
     </div>
   </footer>
 
-  <div class="actiebalk">
-    <a href="tel:+32000000000" class="knop">Boek afspraak</a>
-    <a href="https://www.google.com/maps/search/?api=1&query=Barber+Hudai" class="knop rand" target="_blank" rel="noopener">Route</a>
-  </div>
+  <a href="#diensten" class="knop zwevend">Boek een afspraak</a>
 
   <script src="script.js"></script>
 </body>
