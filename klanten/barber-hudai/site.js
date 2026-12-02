@@ -79,6 +79,39 @@
   });
   if (viewer) viewer.addEventListener("click", function () { viewer.close(); });
 
+  /* ---------- Navigatie: zwart bij scrollen, gsm-menu, actieve link ---------- */
+  (function () {
+    var nav = $("#nav"); if (!nav) return;
+    var menuKnop = $(".nav-menu", nav);
+    function opScroll() { nav.classList.toggle("vast", window.scrollY > 40); }
+    opScroll();
+    window.addEventListener("scroll", opScroll, { passive: true });
+
+    function zetMenu(open) {
+      nav.classList.toggle("open", open);
+      menuKnop.setAttribute("aria-expanded", String(open));
+      menuKnop.setAttribute("aria-label", open ? "Menu sluiten" : "Menu openen");
+      document.body.style.overflow = open ? "hidden" : "";
+      document.body.classList.toggle("menu-open", open);
+    }
+    menuKnop.addEventListener("click", function () { zetMenu(!nav.classList.contains("open")); });
+    $$(".nav-links a", nav).forEach(function (a) { a.addEventListener("click", function () { zetMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") zetMenu(false); });
+
+    // Actieve link volgt de sectie die in beeld is
+    var links = $$(".nav-links a", nav);
+    var secties = links.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+    if ("IntersectionObserver" in window) {
+      var spy = new IntersectionObserver(function (items) {
+        items.forEach(function (it) {
+          if (!it.isIntersecting) return;
+          links.forEach(function (a) { a.classList.toggle("actief", a.getAttribute("href") === "#" + it.target.id); });
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      secties.forEach(function (s) { spy.observe(s); });
+    }
+  })();
+
   /* ---------- Hero: video-achtergrond (of bewegende foto's als terugval) ---------- */
   (function () {
     var hero = $(".hero"), video = $(".hero-video"), knop = $(".hero-pauze");
