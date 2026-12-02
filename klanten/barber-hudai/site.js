@@ -87,7 +87,7 @@
   }
 
   var s = document.createElement("script");
-  s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+  s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
   s.onload = start;
   s.onerror = function () { console.warn("Supabase kon niet laden; statische gegevens blijven staan."); belKnoppen(); };
   document.head.appendChild(s);
@@ -203,6 +203,10 @@
     for (var i = 0; i <= max; i++) {
       var dag = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
       if (!dagOpen(dag)) continue;
+      if (i === 0) { // vandaag alleen tonen als er nog tijd is vóór sluiten
+        var uv = data.uren.find(function (x) { return x.dag === dag.getDay(); });
+        if (d.getHours() * 60 + d.getMinutes() > toMin(uv.sluit) - keuze.dienst.duur_min) continue;
+      }
       var iso = isoDatum(dag);
       if (!eerste) eerste = iso;
       html += '<button type="button" class="dag" data-datum="' + iso + '"><small>' +
