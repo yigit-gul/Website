@@ -89,8 +89,13 @@
   var s = document.createElement("script");
   s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
   s.onload = start;
-  s.onerror = function () { console.warn("Supabase kon niet laden; statische gegevens blijven staan."); };
+  s.onerror = function () { console.warn("Supabase kon niet laden; statische gegevens blijven staan."); belKnoppen(); };
   document.head.appendChild(s);
+
+  // Terugval: boekknoppen bellen gewoon als online boeken niet beschikbaar is
+  function belKnoppen() {
+    $$("[data-boek]").forEach(function (a) { if (cfg.telefoon) a.href = "tel:" + cfg.telefoon; });
+  }
 
   function start() {
     db = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
@@ -107,8 +112,8 @@
       renderUren();
       renderMelding();
       updateStatus();
-      koppelBoekknoppen();
-    }).catch(function (e) { console.warn("Gegevens laden mislukt:", e); });
+      if (data.diensten.length) koppelBoekknoppen(); else belKnoppen();
+    }).catch(function (e) { console.warn("Gegevens laden mislukt:", e); belKnoppen(); });
   }
 
   function renderDiensten() {
@@ -144,10 +149,7 @@
   var keuze = { dienst: null, datum: null, tijd: null };
 
   function koppelBoekknoppen() {
-    if (data.instellingen && data.instellingen.boeken_aan === false) {
-      $$("[data-boek]").forEach(function (a) { if (cfg.telefoon) a.href = "tel:" + cfg.telefoon; });
-      return;
-    }
+    if (data.instellingen && data.instellingen.boeken_aan === false) { belKnoppen(); return; }
     document.addEventListener("click", function (e) {
       var a = e.target.closest("[data-boek]");
       if (!a) return;

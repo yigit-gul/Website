@@ -4,7 +4,7 @@
 // De "anon key" is bedoeld om publiek te staan; de beveiliging zit in de database (RLS).
 window.SITE_CONFIG = {
   supabaseUrl: "https://qgzkuwhovoeajwropkkt.supabase.co",
-  supabaseAnonKey: "",   // Supabase → Project Settings → API → anon public key
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnemt1d2hvdm9lYWp3cm9wa2t0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMzk0ODIsImV4cCI6MjExMTgxNTQ4Mn0.4G-5M8vD11pmOorYfAsviSjIO1isVA8Tb7RNyhkkd5U",
   telefoon: "+32000000000", // TODO: echt nummer, internationaal formaat
   whatsapp: "32000000000"   // TODO: zelfde nummer zonder +
 };
