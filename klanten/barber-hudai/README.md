@@ -77,3 +77,17 @@ select id, status_code, left(content, 300) from net._http_response order by id d
 - **Contact:** adres en gemeente, telefoon en WhatsApp (in `config.js`), Instagram en TikTok.
 - **Foto's:** foto's van de zaak en van Hudai, een stukje tekst over hem, en echte Google-reviews.
 - **Contactformulier:** een Formspree-ID, of het formulier weglaten.
+
+## Video bovenaan (hero)
+
+- **Bestanden:** de video staat in `video/`, in twee versies:
+  - `hero-desktop` (liggend) en `hero-mobiel` (staand);
+  - telkens als `.webm` (Chrome/Android) en `.mp4` (iPhone).
+- **Aan of uit:** dat regel je in `config.js` onder `heroVideo`. Leeg = de foto's bewegen als achtergrond.
+- **De huidige video** is een montage van de 3 foto's.
+- **Echte video van Hudai** (bv. een Instagram-reel) vervangen:
+  ```bash
+  tools/maak-hero-video.sh reel.mp4 klanten/barber-hudai/video 0 15
+  ```
+  Dat maakt automatisch liggend en staand, zonder geluid en licht om te laden.
+- **Geen video bij:** gsm's met "minder beweging" aan. Daar toont de site een stilstaande foto. De pauzeknop linksonder is er voor toegankelijkheid.

@@ -79,6 +79,40 @@
   });
   if (viewer) viewer.addEventListener("click", function () { viewer.close(); });
 
+  /* ---------- Hero: video-achtergrond (of bewegende foto's als terugval) ---------- */
+  (function () {
+    var hero = $(".hero"), video = $(".hero-video"), knop = $(".hero-pauze");
+    if (!hero) return;
+    var hv = cfg.heroVideo || {};
+    var mobiel = window.matchMedia("(max-width: 640px)").matches;
+    var src = (mobiel && hv.mobiel) || hv.desktop || hv.mobiel;
+    var gepauzeerd = false;
+
+    if (video && src && !reduce) {
+      if (hv.poster) video.poster = hv.poster;
+      // src zonder extensie: we bieden .webm (Chrome/Android) en .mp4 (iPhone/Safari) aan
+      ["webm", "mp4"].forEach(function (ext) {
+        var s = document.createElement("source");
+        s.src = src + "." + ext; s.type = "video/" + ext;
+        video.appendChild(s);
+      });
+      video.load();
+      video.addEventListener("playing", function () { hero.classList.add("met-video"); }, { once: true });
+      video.addEventListener("error", function () { hero.classList.remove("met-video"); });
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { /* autoplay geblokkeerd: foto's blijven bewegen */ });
+    }
+
+    if (knop) knop.addEventListener("click", function () {
+      gepauzeerd = !gepauzeerd;
+      hero.classList.toggle("gepauzeerd", gepauzeerd);
+      knop.setAttribute("aria-pressed", String(gepauzeerd));
+      knop.setAttribute("aria-label", gepauzeerd ? "Achtergrond afspelen" : "Achtergrond pauzeren");
+      knop.firstElementChild.textContent = gepauzeerd ? "▶" : "❚❚";
+      if (video && video.currentSrc) { if (gepauzeerd) video.pause(); else video.play(); }
+    });
+  })();
+
   /* ---------- Supabase: live gegevens ---------- */
   if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
     // Geen online boeken: boekknoppen bellen gewoon
