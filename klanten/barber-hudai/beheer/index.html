@@ -12,7 +12,9 @@
     body { min-height: 100vh; }
     .wrap { width: min(860px, 100% - 24px); margin: 0 auto; padding: 24px 0 64px; }
     .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-    .top .logo img { width: 38px; height: 38px; }
+    .top .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 700; line-height: 1.2; }
+    .top .logo img { width: 38px; height: 38px; border-radius: 50%; }
+    section.tab { padding: 0; }
     .top small { color: var(--grijs); display: block; font-weight: 500; }
     .linkknop { border: 0; background: none; color: var(--grijs); cursor: pointer; font: inherit; font-size: .9rem; text-decoration: underline; }
     .paneel { background: var(--kaart); border: 1px solid var(--rand); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
@@ -31,23 +33,61 @@
     .login h1 { text-align: center; font-size: 1.4rem; margin-bottom: 18px; }
 
     /* Afspraken */
+    .samenvat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat { background: #fff; border: 1px solid var(--rand); border-radius: 12px; padding: 12px 14px; }
+    .stat b { display: block; font-size: 1.5rem; line-height: 1.1; }
+    .stat span { font-size: .78rem; color: var(--grijs); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+    .stat small { display: block; font-size: .85rem; color: var(--grijs); margin-top: 2px; }
+    .volgende { background: var(--zwart); color: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .volgende span { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; opacity: .7; font-weight: 700; }
+    .volgende b { display: block; font-size: 1.05rem; margin-top: 2px; }
+    .volgende em { font-style: normal; font-size: .85rem; opacity: .8; white-space: nowrap; }
+    .dagen { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: thin; }
+    .dag { flex: 0 0 auto; min-width: 66px; border: 1px solid var(--rand); background: #fff; border-radius: 12px; padding: 8px 10px; text-align: center; cursor: pointer; font: inherit; color: inherit; line-height: 1.2; }
+    .dag small { display: block; font-size: .7rem; color: var(--grijs); text-transform: uppercase; font-weight: 700; letter-spacing: .05em; }
+    .dag b { display: block; font-size: 1.1rem; }
+    .dag i { display: inline-block; font-style: normal; font-size: .7rem; font-weight: 700; margin-top: 3px; padding: 1px 7px; border-radius: 999px; background: var(--achtergrond); color: var(--grijs); }
+    .dag i.vol { background: var(--zwart); color: #fff; }
+    .dag.actief { background: var(--zwart); color: #fff; border-color: var(--zwart); }
+    .dag.actief small { color: #bbb; }
+    .dag.actief i { background: #fff; color: var(--zwart); }
+    .dag.dicht { opacity: .5; }
+    .lijstkop { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; }
+    .lijstkop h2 { margin: 0; font-size: 1.1rem; }
+    .lijstkop .som { font-size: .88rem; color: var(--grijs); }
+    .hulpbalk { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    .hulpbalk input[type=search] { flex: 1 1 200px; }
+    .hulpbalk label { display: flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--grijs); white-space: nowrap; }
+    .hulpbalk label input { width: auto; }
+    .afspraak { display: grid; grid-template-columns: 70px 1fr; gap: 14px; padding: 14px; border: 1px solid var(--rand); border-left: 4px solid var(--zwart); border-radius: 12px; background: #fff; margin-bottom: 10px; }
+    .afspraak .uur { font-weight: 800; font-size: 1.2rem; line-height: 1.1; }
+    .afspraak .uur small { display: block; font-weight: 500; font-size: .78rem; color: var(--grijs); margin-top: 3px; }
+    .afspraak .wie { font-weight: 700; font-size: 1.02rem; }
+    .afspraak .wat { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px; font-size: .88rem; }
+    .label { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--achtergrond); border: 1px solid var(--rand); font-size: .78rem; font-weight: 600; }
+    .label.nu { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .label.weg { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+    .afspraak .opm { margin-top: 8px; font-size: .88rem; background: var(--achtergrond); border-radius: 8px; padding: 7px 10px; }
+    .afspraak .acties { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .afspraak .acties .knop { padding: 7px 12px; font-size: .8rem; }
+    .afspraak.voorbij { opacity: .5; border-left-color: var(--rand); }
+    .afspraak.bezig { border-left-color: #16a34a; box-shadow: 0 0 0 2px #bbf7d0; }
+    .afspraak.geannuleerd { opacity: .5; border-left-color: #fca5a5; }
+    .afspraak.geannuleerd .wie { text-decoration: line-through; }
     .dagkop { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--grijs); margin: 18px 0 8px; }
     .dagkop:first-child { margin-top: 0; }
-    .afspraak { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--rand); }
-    .afspraak .uur { font-weight: 700; font-size: 1.05rem; }
-    .afspraak .wie { font-weight: 600; }
-    .afspraak .det { font-size: .85rem; color: var(--grijs); }
-    .afspraak .det a { color: inherit; }
-    .afspraak.geannuleerd { opacity: .45; }
-    .afspraak.geannuleerd .wie { text-decoration: line-through; }
     .klein { padding: 7px 12px; font-size: .8rem; }
     .knop.rood { background: transparent; color: #b91c1c; border-color: #fca5a5; }
     .knop.rood:hover { background: #fee2e2; }
     .knop.grijs { background: transparent; color: var(--tekst); border-color: var(--rand); }
-    .leeg { color: var(--grijs); text-align: center; padding: 24px 0; }
-    .filter { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 8px; }
-    .filter label { display: flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--grijs); }
-    .filter input { width: auto; }
+    .leeg { color: var(--grijs); text-align: center; padding: 28px 0; }
+    .nieuw-blok { margin-top: 16px; border-top: 1px solid var(--rand); padding-top: 14px; }
+    @media (max-width: 560px) {
+      .samenvat { gap: 6px; }
+      .stat { padding: 10px; }
+      .stat b { font-size: 1.25rem; }
+      .afspraak { grid-template-columns: 56px 1fr; gap: 10px; padding: 12px; }
+    }
 
     /* Diensten */
     .dienst-rij { display: grid; grid-template-columns: 1fr 90px 90px 60px auto; gap: 8px; align-items: end; padding: 10px 0; border-top: 1px solid var(--rand); }
@@ -105,27 +145,42 @@
         <button type="button" data-tab="instellingen">Vakantie &amp; melding</button>
       </div>
 
-      <section class="tab paneel" data-tab="afspraken">
-        <div class="filter">
-          <h2 style="margin:0">Komende afspraken</h2>
-          <label><input type="checkbox" id="toon-geannuleerd"> toon geannuleerd</label>
+      <section class="tab" data-tab="afspraken">
+        <div class="samenvat">
+          <div class="stat"><span>Vandaag</span><b id="s-vandaag">–</b><small id="s-vandaag-euro"></small></div>
+          <div class="stat"><span>Morgen</span><b id="s-morgen">–</b><small id="s-morgen-euro"></small></div>
+          <div class="stat"><span>7 dagen</span><b id="s-week">–</b><small id="s-week-euro"></small></div>
         </div>
-        <div id="afspraken-lijst"><p class="leeg">Laden…</p></div>
-        <details style="margin-top:18px">
-          <summary class="knop grijs klein" style="display:inline-flex">+ Afspraak toevoegen (telefonisch)</summary>
-          <form id="nieuwe-afspraak" class="rij" style="margin-top:14px">
-            <label class="veld">Dienst<select id="n-dienst" required></select></label>
-            <div class="twee">
-              <label class="veld">Datum<input id="n-datum" type="date" required></label>
-              <label class="veld">Uur<input id="n-tijd" type="time" step="300" required></label>
-            </div>
-            <div class="twee">
-              <label class="veld">Naam<input id="n-naam" required></label>
-              <label class="veld">Telefoon<input id="n-tel" required></label>
-            </div>
-            <div><button class="knop" type="submit">Toevoegen</button></div>
-          </form>
-        </details>
+        <div class="volgende" id="volgende" hidden></div>
+
+        <div class="paneel">
+          <div class="dagen" id="dagen" role="tablist" aria-label="Kies een dag"></div>
+          <div class="hulpbalk">
+            <input type="search" id="zoek" placeholder="Zoek op naam of telefoon…" aria-label="Zoeken">
+            <label><input type="checkbox" id="toon-geannuleerd"> geannuleerd tonen</label>
+          </div>
+          <div class="lijstkop"><h2 id="lijst-titel">Vandaag</h2><span class="som" id="lijst-som"></span></div>
+          <div id="afspraken-lijst"><p class="leeg">Laden…</p></div>
+
+          <div class="nieuw-blok">
+            <details id="nieuw-details">
+              <summary class="knop klein" style="display:inline-flex">+ Afspraak toevoegen (telefonisch)</summary>
+              <form id="nieuwe-afspraak" class="rij" style="margin-top:14px">
+                <label class="veld">Dienst<select id="n-dienst" required></select></label>
+                <div class="twee">
+                  <label class="veld">Datum<input id="n-datum" type="date" required></label>
+                  <label class="veld">Uur<input id="n-tijd" type="time" step="300" required></label>
+                </div>
+                <div class="twee">
+                  <label class="veld">Naam<input id="n-naam" required></label>
+                  <label class="veld">Telefoon<input id="n-tel" type="tel" required></label>
+                </div>
+                <label class="veld">Opmerking (optioneel)<input id="n-opm"></label>
+                <div><button class="knop" type="submit">Toevoegen</button></div>
+              </form>
+            </details>
+          </div>
+        </div>
       </section>
 
       <section class="tab paneel" data-tab="diensten" hidden>
@@ -178,6 +233,6 @@
 
   <script src="../config.js?v=7"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="beheer.js?v=7"></script>
+  <script src="beheer.js?v=8"></script>
 </body>
 </html>

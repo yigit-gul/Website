@@ -59,6 +59,7 @@
         return;
       }
       toon("v-app");
+      $("#n-datum").value = isoDag(plusDagen(0));
       laadDiensten().then(laadAfspraken);
     });
   }
@@ -73,36 +74,143 @@
   });
 
   /* ---------- Afspraken ---------- */
+  var MAAND_KORT = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+  var afspraken = [], openUren = {}, gekozenDag = null, AANTAL_DAGEN = 21;
+
+  function isoDag(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function plusDagen(n) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d; }
+  function euro(n) { n = Number(n) || 0; return "€" + (n % 1 ? n.toFixed(2).replace(".", ",") : n); }
+  function waNummer(t) {
+    var n = String(t || "").replace(/[^\d+]/g, "");
+    if (n.indexOf("+") === 0) n = n.slice(1);
+    else if (n.indexOf("00") === 0) n = n.slice(2);
+    else if (n.indexOf("0") === 0) n = "32" + n.slice(1);
+    return n;
+  }
+  function dagNaam(iso) {
+    var vandaag = isoDag(plusDagen(0)), morgen = isoDag(plusDagen(1));
+    var d = new Date(iso + "T00:00:00");
+    var lang = DAGEN[d.getDay()] + " " + d.getDate() + " " + MAAND_KORT[d.getMonth()];
+    return iso === vandaag ? "Vandaag · " + lang : iso === morgen ? "Morgen · " + lang : lang.charAt(0).toUpperCase() + lang.slice(1);
+  }
+  function actief(a) { return !a.geannuleerd; }
+  function totaal(lijst) { return lijst.reduce(function (s, a) { return s + (Number(a.prijs) || 0); }, 0); }
+  function opDag(iso) { return afspraken.filter(function (a) { return a.start_tijd.slice(0, 10) === iso; }); }
+  function aantalTekst(n) { return n === 1 ? "1 afspraak" : n + " afspraken"; }
+
   function laadAfspraken() {
     var lijst = $("#afspraken-lijst");
-    var q = db.from("afspraken").select("*").gte("eind_tijd", lokaalNu()).order("start_tijd").limit(300);
-    if (!$("#toon-geannuleerd").checked) q = q.eq("geannuleerd", false);
-    return q.then(function (r) {
-      if (r.error) { lijst.innerHTML = '<p class="leeg">Kon afspraken niet laden.</p>'; return; }
-      if (!r.data.length) { lijst.innerHTML = '<p class="leeg">Geen komende afspraken.</p>'; return; }
-      var html = "", vorigeDag = "";
-      r.data.forEach(function (a) {
-        var dag = a.start_tijd.slice(0, 10);
-        if (dag !== vorigeDag) {
-          var d = new Date(dag + "T00:00:00");
-          html += '<div class="dagkop">' + DAGEN[d.getDay()] + " " + d.toLocaleDateString("nl-BE", { day: "numeric", month: "long" }) + "</div>";
-          vorigeDag = dag;
-        }
-        html += '<div class="afspraak' + (a.geannuleerd ? " geannuleerd" : "") + '">' +
-          '<div class="uur">' + hhmm(a.start_tijd.slice(11)) + "</div>" +
-          '<div><div class="wie">' + esc(a.naam) + " · " + esc(a.dienst_naam) + "</div>" +
-          '<div class="det"><a href="tel:' + esc(a.telefoon) + '">' + esc(a.telefoon) + "</a>" +
-          (a.email ? " · " + esc(a.email) : "") + " · tot " + hhmm(a.eind_tijd.slice(11)) +
-          (a.opmerking ? "<br>“" + esc(a.opmerking) + "”" : "") + "</div></div>" +
-          (a.geannuleerd
-            ? '<button class="knop grijs klein" data-herstel="' + a.id + '">Herstel</button>'
-            : '<button class="knop rood klein" data-annuleer="' + a.id + '">Annuleer</button>') +
-          "</div>";
-      });
-      lijst.innerHTML = html;
+    var van = isoDag(plusDagen(0)) + "T00:00";
+    return Promise.all([
+      db.from("afspraken").select("*").gte("start_tijd", van).order("start_tijd").limit(1000),
+      db.from("openingsuren").select("*")
+    ]).then(function (r) {
+      if (r[0].error) { lijst.innerHTML = '<p class="leeg">Kon afspraken niet laden.</p>'; return; }
+      afspraken = r[0].data || [];
+      openUren = {};
+      (r[1].data || []).forEach(function (u) { openUren[u.dag] = !!(u.open && u.sluit); });
+      if (!gekozenDag) gekozenDag = isoDag(plusDagen(0));
+      renderAfspraken();
     });
   }
-  $("#toon-geannuleerd").addEventListener("change", laadAfspraken);
+
+  function renderAfspraken() {
+    var nu = lokaalNu();
+    var vandaag = isoDag(plusDagen(0)), morgen = isoDag(plusDagen(1)), weekEind = isoDag(plusDagen(7));
+    var act = afspraken.filter(actief);
+
+    // Samenvatting
+    function zet(id, l) { $("#" + id).textContent = l.length; $("#" + id + "-euro").textContent = l.length ? euro(totaal(l)) : "geen"; }
+    zet("s-vandaag", act.filter(function (a) { return a.start_tijd.slice(0, 10) === vandaag; }));
+    zet("s-morgen", act.filter(function (a) { return a.start_tijd.slice(0, 10) === morgen; }));
+    zet("s-week", act.filter(function (a) { return a.start_tijd.slice(0, 10) < weekEind; }));
+
+    // Volgende klant
+    var volg = act.find(function (a) { return a.eind_tijd.slice(0, 16) > nu; });
+    var vb = $("#volgende");
+    if (volg) {
+      var bezig = volg.start_tijd.slice(0, 16) <= nu;
+      var min = Math.round((new Date(volg.start_tijd) - new Date(nu)) / 60000);
+      var wanneer = bezig ? "nu bezig" : min < 60 ? "over " + min + " min" :
+        volg.start_tijd.slice(0, 10) === vandaag ? "vandaag " + hhmm(volg.start_tijd.slice(11)) :
+        dagNaam(volg.start_tijd.slice(0, 10)).replace(" · ", ", ") + " " + hhmm(volg.start_tijd.slice(11));
+      vb.innerHTML = "<div><span>" + (bezig ? "Nu in de stoel" : "Volgende klant") + "</span><b>" + hhmm(volg.start_tijd.slice(11)) + " · " +
+        esc(volg.naam) + "</b>" + esc(volg.dienst_naam) + "</div><em>" + wanneer + "</em>";
+      vb.hidden = false;
+    } else vb.hidden = true;
+
+    // Dagenbalk
+    var html = "";
+    for (var i = 0; i < AANTAL_DAGEN; i++) {
+      var d = plusDagen(i), iso = isoDag(d), n = act.filter(function (a) { return a.start_tijd.slice(0, 10) === iso; }).length;
+      var dicht = openUren[d.getDay()] === false && !n;
+      html += '<button type="button" class="dag' + (iso === gekozenDag ? " actief" : "") + (dicht ? " dicht" : "") + '" data-dag="' + iso + '">' +
+        "<small>" + (i === 0 ? "Vandaag" : i === 1 ? "Morgen" : DAGEN[d.getDay()].slice(0, 2)) + "</small><b>" + d.getDate() + "</b>" +
+        "<i" + (n ? ' class="vol"' : "") + ">" + (dicht ? "dicht" : n) + "</i></button>";
+    }
+    html += '<button type="button" class="dag' + (gekozenDag === "alles" ? " actief" : "") + '" data-dag="alles"><small>Alles</small><b>☰</b><i' +
+      (act.length ? ' class="vol"' : "") + ">" + act.length + "</i></button>";
+    $("#dagen").innerHTML = html;
+
+    // Lijst
+    var zoek = $("#zoek").value.trim().toLowerCase();
+    var toonWeg = $("#toon-geannuleerd").checked;
+    var lijst = afspraken.filter(function (a) {
+      if (!toonWeg && a.geannuleerd) return false;
+      if (zoek) return (a.naam + " " + a.telefoon).toLowerCase().indexOf(zoek) > -1;
+      return gekozenDag === "alles" || a.start_tijd.slice(0, 10) === gekozenDag;
+    });
+    var zichtbaarActief = lijst.filter(actief);
+    $("#lijst-titel").textContent = zoek ? "Zoekresultaten" : gekozenDag === "alles" ? "Alle komende afspraken" : dagNaam(gekozenDag);
+    $("#lijst-som").textContent = zichtbaarActief.length ? aantalTekst(zichtbaarActief.length) + " · " + euro(totaal(zichtbaarActief)) : "";
+
+    if (!lijst.length) {
+      var d0 = gekozenDag !== "alles" && !zoek ? new Date(gekozenDag + "T00:00:00") : null;
+      $("#afspraken-lijst").innerHTML = '<p class="leeg">' + (zoek ? "Niets gevonden." :
+        d0 && openUren[d0.getDay()] === false ? "Gesloten op deze dag." : "Nog geen afspraken.") + "</p>";
+      return;
+    }
+    var vorige = "", toonDagkop = zoek || gekozenDag === "alles";
+    $("#afspraken-lijst").innerHTML = lijst.map(function (a) {
+      var dag = a.start_tijd.slice(0, 10), kop = "";
+      if (toonDagkop && dag !== vorige) { kop = '<div class="dagkop">' + dagNaam(dag) + "</div>"; vorige = dag; }
+      var voorbij = a.eind_tijd.slice(0, 16) <= nu, bezig = !voorbij && a.start_tijd.slice(0, 16) <= nu;
+      var klas = a.geannuleerd ? " geannuleerd" : bezig ? " bezig" : voorbij ? " voorbij" : "";
+      var duur = Math.round((new Date(a.eind_tijd) - new Date(a.start_tijd)) / 60000);
+      var tel = esc(a.telefoon);
+      return kop + '<div class="afspraak' + klas + '">' +
+        '<div class="uur">' + hhmm(a.start_tijd.slice(11)) + "<small>tot " + hhmm(a.eind_tijd.slice(11)) + "</small></div>" +
+        "<div>" +
+          '<div class="wie">' + esc(a.naam) + "</div>" +
+          '<div class="wat">' + esc(a.dienst_naam) + ' <span class="label">' + duur + " min</span>" +
+            (a.prijs != null ? ' <span class="label">' + euro(a.prijs) + "</span>" : "") +
+            (a.geannuleerd ? ' <span class="label weg">geannuleerd</span>' : bezig ? ' <span class="label nu">nu bezig</span>' : "") + "</div>" +
+          (a.opmerking ? '<div class="opm">💬 ' + esc(a.opmerking) + "</div>" : "") +
+          '<div class="acties">' +
+            '<a class="knop grijs" href="tel:' + tel + '">📞 ' + tel + "</a>" +
+            '<a class="knop grijs" href="https://wa.me/' + waNummer(a.telefoon) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+            (a.email ? '<a class="knop grijs" href="mailto:' + esc(a.email) + '">✉️ Mail</a>' : "") +
+            (a.geannuleerd
+              ? '<button class="knop grijs" data-herstel="' + a.id + '">Herstel</button>'
+              : voorbij ? "" : '<button class="knop rood" data-annuleer="' + a.id + '">Annuleer</button>') +
+          "</div>" +
+        "</div></div>";
+    }).join("");
+  }
+
+  $("#dagen").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-dag]"); if (!b) return;
+    gekozenDag = b.dataset.dag;
+    $("#zoek").value = "";
+    if (gekozenDag !== "alles") $("#n-datum").value = gekozenDag;
+    renderAfspraken();
+  });
+  $("#zoek").addEventListener("input", renderAfspraken);
+  $("#toon-geannuleerd").addEventListener("change", renderAfspraken);
+
+  // Automatisch vernieuwen: elke minuut, en als je terugkomt naar het scherm
+  setInterval(function () { if (!$("#v-app").hidden && !$('section[data-tab="afspraken"]').hidden) laadAfspraken(); }, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && !$("#v-app").hidden) laadAfspraken(); });
 
   $("#afspraken-lijst").addEventListener("click", function (e) {
     var b = e.target.closest("[data-annuleer],[data-herstel]");
@@ -122,15 +230,18 @@
     var start = $("#n-datum").value + "T" + $("#n-tijd").value;
     var eind = new Date(start);
     eind.setMinutes(eind.getMinutes() + d.duur_min);
-    var eindStr = eind.getFullYear() + "-" + String(eind.getMonth() + 1).padStart(2, "0") + "-" + String(eind.getDate()).padStart(2, "0") +
-      "T" + String(eind.getHours()).padStart(2, "0") + ":" + String(eind.getMinutes()).padStart(2, "0");
+    var eindStr = isoDag(eind) + "T" + String(eind.getHours()).padStart(2, "0") + ":" + String(eind.getMinutes()).padStart(2, "0");
     db.from("afspraken").insert({
       dienst_id: d.id, dienst_naam: d.naam, prijs: d.prijs, start_tijd: start, eind_tijd: eindStr,
-      naam: $("#n-naam").value.trim(), telefoon: $("#n-tel").value.trim()
+      naam: $("#n-naam").value.trim(), telefoon: $("#n-tel").value.trim(), opmerking: $("#n-opm").value.trim() || null
     }).then(function (r) {
       if (r.error) return meld(foutTekst(r.error));
       meld("Afspraak toegevoegd.", true);
+      var dag = $("#n-datum").value;
       e.target.reset();
+      $("#n-datum").value = dag;
+      $("#nieuw-details").open = false;
+      gekozenDag = dag;
       laadAfspraken();
     });
   });
