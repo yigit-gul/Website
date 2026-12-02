@@ -166,6 +166,15 @@ create policy "beheerder beheert afspraken" on afspraken for all using (is_behee
 drop policy if exists "beheerder ziet zichzelf" on beheerders;
 create policy "beheerder ziet zichzelf" on beheerders for select using (is_beheerder());
 
+-- Tabelrechten (nieuwere Supabase-projecten geven die niet meer automatisch).
+-- RLS hierboven bepaalt daarna nog welke rijen iemand echt mag zien/wijzigen.
+grant usage on schema public to anon, authenticated;
+grant select on diensten, openingsuren, instellingen to anon, authenticated;
+grant insert, update, delete on diensten, openingsuren, instellingen to authenticated;
+grant select, insert, update, delete on afspraken to authenticated;
+grant select on beheerders to authenticated;
+revoke all on afspraken, beheerders from anon;
+
 revoke all on function boek_afspraak(bigint, date, time, text, text, text, text) from public;
 revoke all on function beschikbare_tijden(bigint, date) from public;
 grant execute on function boek_afspraak(bigint, date, time, text, text, text, text) to anon, authenticated;
