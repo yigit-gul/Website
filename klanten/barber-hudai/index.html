@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -208,18 +208,21 @@
         <a href="tel:+32487763552" class="knop" data-tel>📞 Bellen</a>
         <a href="https://wa.me/32487763552" class="knop" data-whatsapp>💬 WhatsApp</a>
       </div>
-      <!-- TODO: gratis formulierdienst (bv. Formspree) koppelen: action="https://formspree.io/f/JOUW-ID" -->
-      <form class="formulier" action="#" method="POST" data-anim>
-        <div><label for="naam">Je naam *</label><input id="naam" name="naam" placeholder="Je naam" required></div>
+      <!-- Berichten gaan via Supabase naar de mail van de zaak (supabase/barber-hudai-berichten.sql).
+           Werkt dat niet, dan opent WhatsApp met het bericht al ingevuld. -->
+      <form class="formulier" id="contact-form" data-anim novalidate>
+        <div><label for="naam">Je naam *</label><input id="naam" name="naam" placeholder="Je naam" autocomplete="name" required></div>
         <div><label for="onderwerp">Onderwerp</label>
           <select id="onderwerp" name="onderwerp">
             <option>Algemene vraag</option><option>Boekingsvraag</option><option>Feedback</option><option>Overig</option>
           </select>
         </div>
-        <div><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="jij@email.com"></div>
-        <div><label for="tel">Telefoon</label><input id="tel" name="telefoon" type="tel" placeholder="+32 4..."></div>
+        <div><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="jij@email.com" autocomplete="email"></div>
+        <div><label for="tel">Telefoon</label><input id="tel" name="telefoon" type="tel" placeholder="+32 4..." autocomplete="tel"></div>
         <div class="vol"><label for="bericht">Bericht *</label><textarea id="bericht" name="bericht" placeholder="Je bericht..." required></textarea></div>
         <label class="akkoord vol"><input type="checkbox" required> Ik ga akkoord met het bewaren en gebruiken van mijn gegevens om op dit bericht te antwoorden.</label>
+        <input type="text" name="website" class="honing" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-melding vol" role="status" hidden></p>
         <div class="vol"><button class="knop" type="submit">Bericht versturen</button></div>
       </form>
     </div>
@@ -290,7 +293,7 @@
     </div>
   </dialog>
 
-  <script src="config.js?v=5"></script>
-  <script src="site.js?v=5"></script>
+  <script src="config.js?v=6"></script>
+  <script src="site.js?v=6"></script>
 </body>
 </html>

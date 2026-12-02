@@ -146,6 +146,45 @@
     });
   })();
 
+  /* ---------- Contactformulier: naar de mail van de zaak, anders via WhatsApp ---------- */
+  (function () {
+    var form = $("#contact-form"); if (!form) return;
+    var melding = $(".form-melding", form), knop = $("button[type=submit]", form);
+    function toon(tekst, soort) { melding.textContent = tekst; melding.className = "form-melding vol " + soort; melding.hidden = false; }
+    function viaWhatsApp(v) {
+      var tekst = "Hallo, ik ben " + v.naam + " (" + v.onderwerp + ").\n\n" + v.bericht +
+        (v.email ? "\n\nE-mail: " + v.email : "") + (v.telefoon ? "\nTel: " + v.telefoon : "");
+      var url = "https://wa.me/" + (cfg.whatsapp || "") + "?text=" + encodeURIComponent(tekst);
+      var w = window.open(url, "_blank");
+      if (w) w.opener = null; else window.location.href = url; // pop-up geblokkeerd: gewoon doorsturen
+      toon("WhatsApp is geopend met je bericht. Druk daar nog op verzenden.", "ok");
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form.website.value) return; // spam-robot
+      var v = {
+        naam: form.naam.value.trim(), onderwerp: form.onderwerp.value, email: form.email.value.trim(),
+        telefoon: form.telefoon.value.trim(), bericht: form.bericht.value.trim()
+      };
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (!v.email && !v.telefoon) { toon("Geef je e-mail of telefoonnummer, zodat we kunnen antwoorden.", "fout"); form.email.focus(); return; }
+      if (!db) { viaWhatsApp(v); return; }
+      knop.disabled = true; knop.textContent = "Versturen...";
+      db.rpc("stuur_bericht", { p_naam: v.naam, p_bericht: v.bericht, p_onderwerp: v.onderwerp, p_email: v.email || null, p_telefoon: v.telefoon || null })
+        .then(function (r) {
+          if (r.error) {
+            // Functie bestaat (nog) niet: val terug op WhatsApp. Anders: toon de uitleg van de database.
+            if (/stuur_bericht|function|schema cache/i.test(r.error.message || "")) { viaWhatsApp(v); return; }
+            toon(r.error.message, "fout"); return;
+          }
+          form.reset();
+          toon("Bedankt " + v.naam.split(" ")[0] + "! Je bericht is verstuurd. We antwoorden zo snel mogelijk.", "ok");
+        })
+        .catch(function () { viaWhatsApp(v); })
+        .then(function () { knop.disabled = false; knop.textContent = "Bericht versturen"; });
+    });
+  })();
+
   /* ---------- Supabase: live gegevens ---------- */
   if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
     // Geen online boeken: boekknoppen bellen gewoon

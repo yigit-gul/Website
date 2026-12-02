@@ -65,6 +65,15 @@ select id, status_code, left(content, 300) from net._http_response order by id d
 | `401` | Verkeerde sleutel in de kluis. |
 | geen rijen | `naar_email` is leeg, of de sleutel ontbreekt. |
 
+## Contactformulier
+
+1. Voer `supabase/barber-hudai-berichten.sql` uit in de SQL Editor (na het mailscript).
+2. Elk bericht komt dan per mail naar `naar_email`, en wordt bewaard in de tabel `berichten` (Table Editor).
+3. Antwoorden: klik in je mailbox op **Beantwoorden**, dan gaat je antwoord naar de klant (als die een e-mail invulde).
+
+- Zolang het script niet uitgevoerd is, opent het formulier WhatsApp met het bericht al ingevuld.
+- Tegen spam: een verborgen veld voor robots, en maximaal 15 berichten per uur.
+
 ## Wat er beveiligd is (getest)
 
 - **Geen dubbele boekingen:** twee afspraken kunnen nooit overlappen, ook niet als twee mensen tegelijk boeken.
@@ -76,7 +85,6 @@ select id, status_code, left(content, 300) from net._http_response order by id d
 
 - **Contact:** adres en gemeente, telefoon en WhatsApp (in `config.js`), Instagram en TikTok.
 - **Foto's:** foto's van de zaak en van Hudai, een stukje tekst over hem, en echte Google-reviews.
-- **Contactformulier:** een Formspree-ID, of het formulier weglaten.
 
 ## Video bovenaan (hero)
 
