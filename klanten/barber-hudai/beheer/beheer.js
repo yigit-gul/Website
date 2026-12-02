@@ -214,8 +214,29 @@
     });
   });
 
+  /* ---------- Mail bij boeking (alleen als barber-hudai-mail.sql is uitgevoerd) ---------- */
+  var mailBeschikbaar = false;
+  function laadMail() {
+    return db.from("mail_instellingen").select("*").eq("id", 1).maybeSingle().then(function (r) {
+      mailBeschikbaar = !r.error && !!r.data;
+      $("#mail-paneel").hidden = !mailBeschikbaar;
+      if (!mailBeschikbaar) return;
+      $("#m-naar").value = r.data.naar_email || "";
+      $("#m-klant").checked = r.data.klant_bevestiging;
+    });
+  }
+  $("#mail-opslaan").addEventListener("click", function () {
+    db.from("mail_instellingen").update({
+      naar_email: $("#m-naar").value.trim() || null, klant_bevestiging: $("#m-klant").checked
+    }).eq("id", 1).then(function (r) {
+      if (r.error) return meld(foutTekst(r.error));
+      meld("Mailinstellingen opgeslagen.", true);
+    });
+  });
+
   /* ---------- Instellingen ---------- */
   function laadInstellingen() {
+    laadMail();
     return db.from("instellingen").select("*").eq("id", 1).single().then(function (r) {
       if (r.error) return meld(foutTekst(r.error));
       var s = r.data;
