@@ -1,0 +1,154 @@
+/* =========================================================
+   Sjabloon voor lokale zaken — gedeelde stijl
+   Pas per klant alleen de variabelen in :root aan
+   (meestal in een <style>-blok bovenaan index.html).
+   ========================================================= */
+
+:root {
+  --accent: #c2410c;          /* hoofdkleur van de zaak */
+  --accent-donker: #9a3412;   /* hover-kleur */
+  --accent-zacht: #fff1e8;    /* lichte achtergrondtint */
+  --tekst: #1c1917;
+  --tekst-zacht: #57534e;
+  --achtergrond: #ffffff;
+  --vlak: #fafaf9;
+  --rand: #e7e5e4;
+  --radius: 14px;
+  --font-titel: "Poppins", system-ui, sans-serif;
+  --font-tekst: "Inter", system-ui, sans-serif;
+  --max: 1100px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-tekst);
+  color: var(--tekst);
+  background: var(--achtergrond);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-titel); line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); }
+h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1em; }
+
+.container { width: min(var(--max), 100% - 32px); margin-inline: auto; }
+section { padding: 72px 0; }
+.sectie-intro { max-width: 620px; margin-bottom: 36px; color: var(--tekst-zacht); }
+.label {
+  display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+}
+
+/* ---------- Knoppen ---------- */
+.knop {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 22px; border-radius: 999px; font-weight: 600;
+  text-decoration: none; border: 2px solid var(--accent);
+  background: var(--accent); color: #fff; transition: background .2s, transform .2s;
+}
+.knop:hover { background: var(--accent-donker); border-color: var(--accent-donker); transform: translateY(-1px); }
+.knop.licht { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
+.knop.licht:hover { background: rgba(255,255,255,.12); }
+
+/* ---------- Navigatie ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rand);
+}
+.nav .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { font-family: var(--font-titel); font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.logo span { color: var(--accent); }
+.nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; font-weight: 500; color: var(--tekst-zacht); }
+.nav ul a:hover { color: var(--accent); }
+.nav .knop { padding: 10px 18px; }
+@media (max-width: 760px) { .nav ul { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero {
+  color: #fff; padding: 110px 0 100px;
+  background:
+    linear-gradient(120deg, rgba(0,0,0,.72), rgba(0,0,0,.35)),
+    var(--hero-beeld, linear-gradient(135deg, var(--accent-donker), var(--accent)));
+  background-size: cover; background-position: center;
+}
+.hero p { font-size: 1.15rem; max-width: 560px; opacity: .92; }
+.hero .knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero .badges { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 36px; font-size: .95rem; opacity: .9; }
+
+/* ---------- Kaarten / diensten ---------- */
+.raster { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.kaart {
+  background: var(--achtergrond); border: 1px solid var(--rand);
+  border-radius: var(--radius); padding: 26px;
+}
+.kaart .icoon {
+  width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--accent-zacht); color: var(--accent); font-size: 1.4rem; margin-bottom: 16px;
+}
+.kaart p { color: var(--tekst-zacht); margin: 0; }
+
+/* ---------- Prijslijst / menu ---------- */
+.vlak { background: var(--vlak); }
+.prijslijst { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.prijslijst h3 { color: var(--accent); border-bottom: 2px solid var(--accent-zacht); padding-bottom: 8px; }
+.item { display: flex; align-items: baseline; gap: 10px; padding: 10px 0; }
+.item .naam { font-weight: 600; }
+.item .info { display: block; font-size: .9rem; color: var(--tekst-zacht); font-weight: 400; }
+.item .lijn { flex: 1; border-bottom: 1px dotted var(--rand); transform: translateY(-4px); }
+.item .prijs { font-weight: 700; white-space: nowrap; }
+
+/* ---------- Over ons ---------- */
+.over { display: grid; gap: 40px; grid-template-columns: 1fr 1fr; align-items: center; }
+.over .beeld {
+  aspect-ratio: 4 / 3; border-radius: var(--radius);
+  background: var(--over-beeld, linear-gradient(135deg, var(--accent-zacht), var(--accent)));
+  background-size: cover; background-position: center;
+}
+@media (max-width: 760px) { .over { grid-template-columns: 1fr; } }
+
+/* ---------- Reviews ---------- */
+.review .sterren { color: #f59e0b; letter-spacing: 2px; margin-bottom: 10px; }
+.review .wie { margin-top: 14px; font-weight: 600; color: var(--tekst); }
+
+/* ---------- Info: openingsuren + contact ---------- */
+.info { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.uren { width: 100%; border-collapse: collapse; }
+.uren td { padding: 8px 0; border-bottom: 1px solid var(--rand); }
+.uren td:last-child { text-align: right; font-weight: 600; }
+.uren tr.vandaag td { color: var(--accent); }
+.contact-lijst { list-style: none; padding: 0; margin: 0 0 20px; }
+.contact-lijst li { padding: 8px 0; }
+.contact-lijst a { text-decoration: none; font-weight: 600; }
+.contact-lijst a:hover { color: var(--accent); }
+.kaart-map {
+  border: 0; width: 100%; height: 100%; min-height: 260px; border-radius: var(--radius);
+}
+
+/* ---------- Footer ---------- */
+footer { background: var(--tekst); color: #d6d3d1; padding: 32px 0 96px; font-size: .9rem; }
+footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { color: #fff; }
+@media (min-width: 761px) { footer { padding-bottom: 32px; } }
+
+/* ---------- Mobiele actiebalk (bellen / route) ---------- */
+.actiebalk {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
+  display: none; gap: 10px;
+}
+.actiebalk .knop { flex: 1; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+.actiebalk .knop.wit { background: #fff; color: var(--tekst); border-color: #fff; }
+@media (max-width: 760px) { .actiebalk { display: flex; } }
+
+/* ---------- "Nu open"-label in de hero ---------- */
+.hero [data-open-status]:not(:empty) {
+  display: inline-block; margin-bottom: 16px; padding: 4px 14px;
+  background: #fff; border-radius: 999px; font-size: .85rem; font-weight: 600;
+}

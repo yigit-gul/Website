@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapsalon Bloom | Kapper in Voorbeeldstad</title>
+  <meta name="description" content="Kapsalon Bloom in Voorbeeldstad: knippen, kleuren en baardverzorging voor dames, heren en kinderen. Bel of kom langs in de Voorbeeldstraat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --accent: #a16207;
+      --accent-donker: #854d0e;
+      --accent-zacht: #fef7e6;
+      --font-titel: "Playfair Display", Georgia, serif;
+      --hero-beeld: radial-gradient(circle at 80% 20%, #d4a373 0, #3f2a1d 55%, #1c1410 100%);
+      --over-beeld: linear-gradient(135deg, #f5e6d3, #c9a27e);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container">
+      <a href="#" class="logo">Bloom<span>.</span></a>
+      <ul>
+        <li><a href="#diensten">Diensten</a></li>
+        <li><a href="#prijzen">Prijzen</a></li>
+        <li><a href="#over">Over ons</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="tel:+32470000000" class="knop">Afspraak maken</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span data-open-status></span>
+      <h1>Jouw haar,<br>onze passie.</h1>
+      <p>Moderne kapsalon in het hart van Voorbeeldstad. Knippen, kleuren en stylen voor dames, heren en kinderen, in een ontspannen sfeer.</p>
+      <div class="knoppen">
+        <a href="tel:+32470000000" class="knop">📞 Maak een afspraak</a>
+        <a href="#prijzen" class="knop licht">Bekijk prijzen</a>
+      </div>
+      <div class="badges">
+        <span>★ 4,9 op Google (180+ reviews)</span>
+        <span>✓ Ook zonder afspraak</span>
+        <span>✓ Al 12 jaar in de buurt</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="diensten">
+    <div class="container">
+      <span class="label">Wat we doen</span>
+      <h2>Alles voor een frisse look</h2>
+      <p class="sectie-intro">Of je nu snel bijgewerkt wilt worden of een volledige metamorfose zoekt: we nemen de tijd om te luisteren.</p>
+      <div class="raster">
+        <div class="kaart"><div class="icoon">✂</div><h3>Knippen &amp; stylen</h3><p>Van klassiek tot trendy, voor dames, heren en kinderen.</p></div>
+        <div class="kaart"><div class="icoon">✦</div><h3>Kleuren &amp; balayage</h3><p>Natuurlijke tinten of opvallende kleuren met verzorgende producten.</p></div>
+        <div class="kaart"><div class="icoon">◆</div><h3>Baard &amp; scheren</h3><p>Baard trimmen, contouren en een klassieke scheerbeurt met hete handdoek.</p></div>
+        <div class="kaart"><div class="icoon">❀</div><h3>Feest &amp; bruid</h3><p>Opsteekkapsels voor trouw, communie of een avond uit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prijzen" class="vlak">
+    <div class="container">
+      <span class="label">Prijzen</span>
+      <h2>Duidelijke prijzen, geen verrassingen</h2>
+      <div class="prijslijst">
+        <div>
+          <h3>Dames</h3>
+          <div class="item"><span class="naam">Knippen + brushing<span class="info">kort tot halflang</span></span><span class="lijn"></span><span class="prijs">€ 42</span></div>
+          <div class="item"><span class="naam">Knippen + brushing<span class="info">lang haar</span></span><span class="lijn"></span><span class="prijs">€ 49</span></div>
+          <div class="item"><span class="naam">Uitgroei kleuren</span><span class="lijn"></span><span class="prijs">€ 45</span></div>
+          <div class="item"><span class="naam">Balayage</span><span class="lijn"></span><span class="prijs">vanaf € 95</span></div>
+        </div>
+        <div>
+          <h3>Heren &amp; kinderen</h3>
+          <div class="item"><span class="naam">Herensnit</span><span class="lijn"></span><span class="prijs">€ 24</span></div>
+          <div class="item"><span class="naam">Herensnit + baard</span><span class="lijn"></span><span class="prijs">€ 32</span></div>
+          <div class="item"><span class="naam">Scheerbeurt hete handdoek</span><span class="lijn"></span><span class="prijs">€ 20</span></div>
+          <div class="item"><span class="naam">Kinderen<span class="info">tot 12 jaar</span></span><span class="lijn"></span><span class="prijs">€ 16</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="over">
+    <div class="container over">
+      <div class="beeld" role="img" aria-label="Interieur van de kapsalon"></div>
+      <div>
+        <span class="label">Over ons</span>
+        <h2>Een salon waar je je thuis voelt</h2>
+        <p>Sinds 2014 staan Lisa en haar team klaar in de Voorbeeldstraat. We werken met duurzame producten en nemen altijd even de tijd voor een goed gesprek, zodat je buitengaat met een kapsel dat écht bij je past.</p>
+        <p>Koffie staat klaar. Kom gerust eens binnen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="vlak">
+    <div class="container">
+      <span class="label">Reviews</span>
+      <h2>Wat klanten zeggen</h2>
+      <div class="raster">
+        <div class="kaart review"><div class="sterren">★★★★★</div><p>"Eindelijk een kapper die luistert. Mijn balayage is precies zoals ik wilde!"</p><div class="wie">Sarah V.</div></div>
+        <div class="kaart review"><div class="sterren">★★★★★</div><p>"Snel, vriendelijk en altijd strak geknipt. Mijn vaste adres."</p><div class="wie">Yusuf K.</div></div>
+        <div class="kaart review"><div class="sterren">★★★★★</div><p>"Mijn dochter gaat er met plezier naartoe. Superlief team."</p><div class="wie">Nathalie D.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <span class="label">Bezoek ons</span>
+      <h2>Openingsuren &amp; contact</h2>
+      <div class="info">
+        <div class="kaart">
+          <h3>Openingsuren</h3>
+          <table class="uren">
+            <tr data-dag="1" data-uren=""><td>Maandag</td><td>Gesloten</td></tr>
+            <tr data-dag="2" data-uren="09:00-18:00"><td>Dinsdag</td><td>09:00 – 18:00</td></tr>
+            <tr data-dag="3" data-uren="09:00-18:00"><td>Woensdag</td><td>09:00 – 18:00</td></tr>
+            <tr data-dag="4" data-uren="09:00-20:00"><td>Donderdag</td><td>09:00 – 20:00</td></tr>
+            <tr data-dag="5" data-uren="09:00-18:00"><td>Vrijdag</td><td>09:00 – 18:00</td></tr>
+            <tr data-dag="6" data-uren="08:30-16:00"><td>Zaterdag</td><td>08:30 – 16:00</td></tr>
+            <tr data-dag="0" data-uren=""><td>Zondag</td><td>Gesloten</td></tr>
+          </table>
+        </div>
+        <div class="kaart">
+          <h3>Contact</h3>
+          <ul class="contact-lijst">
+            <li>📍 Voorbeeldstraat 12, 1000 Voorbeeldstad</li>
+            <li>📞 <a href="tel:+32470000000">0470 00 00 00</a></li>
+            <li>💬 <a href="https://wa.me/32470000000">Afspraak via WhatsApp</a></li>
+            <li>✉️ <a href="mailto:info@voorbeeld.be">info@voorbeeld.be</a></li>
+          </ul>
+          <a class="knop" href="https://www.google.com/maps/search/?api=1&query=Voorbeeldstraat+12" target="_blank" rel="noopener">Route plannen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span>© <span data-jaar></span> Kapsalon Bloom (demowebsite, fictieve zaak)</span>
+      <span>Website door <a href="../../">[jouw naam]</a></span>
+    </div>
+  </footer>
+
+  <div class="actiebalk">
+    <a href="tel:+32470000000" class="knop">📞 Afspraak</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Voorbeeldstraat+12" class="knop wit" target="_blank" rel="noopener">📍 Route</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

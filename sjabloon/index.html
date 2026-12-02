@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO: vul naam, stad en wat de zaak doet in -->
+  <title>[NAAM ZAAK] | [SOORT ZAAK] in [STAD]</title>
+  <meta name="description" content="[NAAM ZAAK] in [STAD]: [korte omschrijving in 1 zin]. Bel [TELEFOON] of kom langs in de [STRAAT].">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Huisstijl van de klant — alleen dit aanpassen */
+    :root {
+      --accent: #c2410c;
+      --accent-donker: #9a3412;
+      --accent-zacht: #fff1e8;
+      /* Optioneel: foto's van de zaak
+      --hero-beeld: url("foto-zaak.jpg");
+      --over-beeld: url("foto-team.jpg"); */
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container">
+      <a href="#" class="logo">[NAAM]<span>.</span></a>
+      <ul>
+        <li><a href="#diensten">Diensten</a></li>
+        <li><a href="#prijzen">Prijzen</a></li>
+        <li><a href="#over">Over ons</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="tel:+32000000000" class="knop">Bel ons</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span data-open-status></span>
+      <h1>[Pakkende slogan]</h1>
+      <p>[1–2 zinnen: wat doet de zaak, voor wie, waarom hier en niet ergens anders.]</p>
+      <div class="knoppen">
+        <a href="tel:+32000000000" class="knop">📞 Bel nu</a>
+        <a href="#contact" class="knop licht">Route &amp; openingsuren</a>
+      </div>
+      <div class="badges">
+        <span>★ 4,9 op Google</span>
+        <span>✓ [Sterk punt]</span>
+        <span>✓ [Sterk punt]</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="diensten">
+    <div class="container">
+      <span class="label">Wat we doen</span>
+      <h2>[Titel diensten]</h2>
+      <p class="sectie-intro">[Korte intro]</p>
+      <div class="raster">
+        <div class="kaart"><div class="icoon">✦</div><h3>[Dienst 1]</h3><p>[Omschrijving]</p></div>
+        <div class="kaart"><div class="icoon">✦</div><h3>[Dienst 2]</h3><p>[Omschrijving]</p></div>
+        <div class="kaart"><div class="icoon">✦</div><h3>[Dienst 3]</h3><p>[Omschrijving]</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prijzen" class="vlak">
+    <div class="container">
+      <span class="label">Prijzen</span>
+      <h2>[Prijslijst / Menu]</h2>
+      <div class="prijslijst">
+        <div>
+          <h3>[Categorie]</h3>
+          <div class="item"><span class="naam">[Item]<span class="info">[extra info]</span></span><span class="lijn"></span><span class="prijs">€ 0,00</span></div>
+          <div class="item"><span class="naam">[Item]</span><span class="lijn"></span><span class="prijs">€ 0,00</span></div>
+        </div>
+        <div>
+          <h3>[Categorie]</h3>
+          <div class="item"><span class="naam">[Item]</span><span class="lijn"></span><span class="prijs">€ 0,00</span></div>
+          <div class="item"><span class="naam">[Item]</span><span class="lijn"></span><span class="prijs">€ 0,00</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="over">
+    <div class="container over">
+      <div class="beeld" role="img" aria-label="Foto van de zaak"></div>
+      <div>
+        <span class="label">Over ons</span>
+        <h2>[Titel over ons]</h2>
+        <p>[Het verhaal van de zaak: sinds wanneer, wie staat er, wat maakt het persoonlijk.]</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="vlak">
+    <div class="container">
+      <span class="label">Reviews</span>
+      <h2>Wat klanten zeggen</h2>
+      <div class="raster">
+        <div class="kaart review"><div class="sterren">★★★★★</div><p>"[Review]"</p><div class="wie">[Naam]</div></div>
+        <div class="kaart review"><div class="sterren">★★★★★</div><p>"[Review]"</p><div class="wie">[Naam]</div></div>
+        <div class="kaart review"><div class="sterren">★★★★★</div><p>"[Review]"</p><div class="wie">[Naam]</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <span class="label">Bezoek ons</span>
+      <h2>Openingsuren &amp; contact</h2>
+      <div class="info">
+        <div class="kaart">
+          <h3>Openingsuren</h3>
+          <!-- data-dag: 1=ma ... 6=za, 0=zo — data-uren: "09:00-18:00", meerdere blokken met komma, leeg = gesloten -->
+          <table class="uren">
+            <tr data-dag="1" data-uren="09:00-18:00"><td>Maandag</td><td>09:00 – 18:00</td></tr>
+            <tr data-dag="2" data-uren="09:00-18:00"><td>Dinsdag</td><td>09:00 – 18:00</td></tr>
+            <tr data-dag="3" data-uren="09:00-18:00"><td>Woensdag</td><td>09:00 – 18:00</td></tr>
+            <tr data-dag="4" data-uren="09:00-18:00"><td>Donderdag</td><td>09:00 – 18:00</td></tr>
+            <tr data-dag="5" data-uren="09:00-18:00"><td>Vrijdag</td><td>09:00 – 18:00</td></tr>
+            <tr data-dag="6" data-uren="09:00-16:00"><td>Zaterdag</td><td>09:00 – 16:00</td></tr>
+            <tr data-dag="0" data-uren=""><td>Zondag</td><td>Gesloten</td></tr>
+          </table>
+        </div>
+        <div class="kaart">
+          <h3>Contact</h3>
+          <ul class="contact-lijst">
+            <li>📍 [Straat nr], [Postcode] [Stad]</li>
+            <li>📞 <a href="tel:+32000000000">[Telefoon]</a></li>
+            <li>💬 <a href="https://wa.me/32000000000">WhatsApp</a></li>
+            <li>✉️ <a href="mailto:[email]">[E-mail]</a></li>
+          </ul>
+          <a class="knop" href="https://www.google.com/maps/search/?api=1&query=[Straat+nr+Stad]" target="_blank" rel="noopener">Route plannen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span>© <span data-jaar></span> [NAAM ZAAK]</span>
+      <span>Website door <a href="#">[JOUW NAAM]</a></span>
+    </div>
+  </footer>
+
+  <div class="actiebalk">
+    <a href="tel:+32000000000" class="knop">📞 Bellen</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=[Straat+nr+Stad]" class="knop wit" target="_blank" rel="noopener">📍 Route</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
