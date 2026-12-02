@@ -36,6 +36,35 @@ Met Supabase krijg je online boeken en het beheerpaneel.
 
 **Gratis plan:** een Supabase-project wordt gepauzeerd als het 7 dagen niet gebruikt wordt. Een site waarop regelmatig geboekt wordt, blijft actief. Komt er een betalende klant, overweeg dan het Pro-plan.
 
+## Mail bij nieuwe boeking (Resend)
+
+1. **Resend-account.** Maak een account op https://resend.com met **exact het adres dat de meldingen moet krijgen**.
+   - Zonder eigen domein mailt Resend *alleen* naar het adres van het account.
+2. **Sleutel aanmaken.** Ga in Resend naar **API Keys → Create API Key** en kies **Sending access**.
+3. **Mailscript uitvoeren.** Voer `supabase/barber-hudai-mail.sql` uit in de SQL Editor.
+4. **Sleutel in de kluis zetten.** Voer dit uit in de SQL Editor (aanhalingstekens laten staan!):
+   ```sql
+   select vault.create_secret('re_SLEUTEL', 'resend_api_key');
+   -- al een sleutel? dan:
+   select vault.update_secret((select id from vault.secrets where name = 'resend_api_key'), 're_SLEUTEL');
+   ```
+5. **Adres instellen.** Vul in het beheer onder **Vakantie & melding** het adres in, of via SQL:
+   ```sql
+   update mail_instellingen set naar_email = 'adres@gmail.com' where id = 1;
+   ```
+6. **Klantbevestiging.** Die kan pas aan als er een eigen domein in Resend gekoppeld is. Zet daarna `afzender` op bv. `Barber Hudai <afspraken@barberhudai.be>`.
+
+**Geen mail? Bekijk wat Resend antwoordde:**
+```sql
+select id, status_code, left(content, 300) from net._http_response order by id desc limit 3;
+```
+| Code | Betekenis |
+|---|---|
+| `200` | Verstuurd. Kijk in de spam. |
+| `403` "only send testing emails to your own email address (x)" | `naar_email` moet exact `x` zijn. Dit zet het automatisch goed: `update mail_instellingen set naar_email = substring((select content from net._http_response order by id desc limit 1) from 'address \(([^)]+)\)') where id = 1;` |
+| `401` | Verkeerde sleutel in de kluis. |
+| geen rijen | `naar_email` is leeg, of de sleutel ontbreekt. |
+
 ## Wat er beveiligd is (getest)
 
 - **Geen dubbele boekingen:** twee afspraken kunnen nooit overlappen, ook niet als twee mensen tegelijk boeken.
