@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -150,9 +150,12 @@
       <!-- TODO: zodra er echte Google-reviews zijn: 3 <figure class="review"> blokken toevoegen (nooit verzinnen) -->
       <div class="review-cta" data-anim>
         <div class="sterren">★★★★★</div>
-        <p>Lees de reviews van onze klanten op Google, of laat zelf een review achter na je bezoek. Daar help je ons enorm mee.</p>
-        <!-- TODO: exacte link naar Google-bedrijfsprofiel van Hudai -->
-        <a href="https://www.google.com/maps/search/?api=1&query=Barber+Hudai+Tolhuislaan+178+Gent" class="knop" target="_blank" rel="noopener">Bekijk onze reviews op Google</a>
+        <p>Tevreden over je knipbeurt? Laat het ons weten! Tag <b>@barberhudai</b> op Instagram, of laat een review achter. Daar help je ons enorm mee.</p>
+        <div class="knoppen-rij">
+          <!-- Google-knop verschijnt pas als googleReviews in config.js staat (exacte link naar zijn eigen profiel, nooit een zoeklink) -->
+          <a href="#" class="knop" target="_blank" rel="noopener" data-google-reviews hidden>Reviews op Google</a>
+          <a href="https://www.instagram.com/barberhudai/" class="knop" target="_blank" rel="noopener">Volg ons op Instagram</a>
+        </div>
       </div>
     </div>
   </section>
@@ -319,7 +322,7 @@
     </div>
   </dialog>
 
-  <script src="config.js?v=8"></script>
-  <script src="site.js?v=8"></script>
+  <script src="config.js?v=9"></script>
+  <script src="site.js?v=9"></script>
 </body>
 </html>

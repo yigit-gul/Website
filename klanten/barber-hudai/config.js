@@ -7,6 +7,8 @@ window.SITE_CONFIG = {
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnemt1d2hvdm9lYWp3cm9wa2t0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMzk0ODIsImV4cCI6MjExMTgxNTQ4Mn0.4G-5M8vD11pmOorYfAsviSjIO1isVA8Tb7RNyhkkd5U",
   telefoon: "+32487763552",
   whatsapp: "32487763552",
+  // Exacte link naar zijn Google-bedrijfsprofiel (bv. via "Delen" in Google Maps). Leeg = geen Google-knop.
+  googleReviews: "",
   // Video bovenaan: laat leeg zolang er geen video is (dan bewegen de foto's).
   // Bestanden maken met: tools/maak-hero-video.sh <video-van-hudai.mp4> klanten/barber-hudai/video
   heroVideo: {

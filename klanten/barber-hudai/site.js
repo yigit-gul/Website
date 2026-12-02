@@ -28,6 +28,7 @@
   $$("[data-jaar]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
   if (cfg.telefoon) $$("a[data-tel]").forEach(function (a) { a.href = "tel:" + cfg.telefoon; });
   if (cfg.whatsapp) $$("a[data-whatsapp]").forEach(function (a) { a.href = "https://wa.me/" + cfg.whatsapp; });
+  if (cfg.googleReviews) $$("a[data-google-reviews]").forEach(function (a) { a.href = cfg.googleReviews; a.hidden = false; });
 
   /* ---------- Openingsstatus + vandaag markeren ---------- */
   function updateStatus() {

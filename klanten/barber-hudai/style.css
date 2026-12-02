@@ -322,6 +322,7 @@ section { padding: 72px 0; }
 .review-cta { max-width: 560px; margin: 0 auto; text-align: center; background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--radius); padding: 32px 24px; }
 .review-cta .sterren { font-size: 1.4rem; letter-spacing: 4px; margin-bottom: 10px; }
 .review-cta p { color: var(--grijs); margin-bottom: 20px; }
+.knoppen-rij { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 /* ---------- Hero: video over het volledige scherm ---------- */
 .hero-video {
