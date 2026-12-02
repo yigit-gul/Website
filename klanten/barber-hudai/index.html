@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO: [Gemeente] invullen voor lokale vindbaarheid in Google -->
-  <title>Barber Hudai | Barbershop in [Gemeente]</title>
-  <meta name="description" content="Barber Hudai in [Gemeente]: fades, herensnitten en baardverzorging met scheermes-afwerking. Bekijk prijzen en boek je afspraak online.">
+  <title>Barber Hudai | Barbershop in Gent</title>
+  <meta name="description" content="Barber Hudai in Gent: fades, herensnitten en baardverzorging met scheermes-afwerking. Bekijk prijzen en boek je afspraak online.">
   <meta name="theme-color" content="#111111">
   <link rel="icon" type="image/png" href="favicon.png">
   <meta property="og:title" content="Barber Hudai">
@@ -15,8 +14,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <!-- Optioneel: foto van de zaak als achtergrond bovenaan
-  <style>:root { --hero-foto: url("fotos/zaak.jpg"); }</style> -->
+  <style>:root { --hero-foto: url("fotos/hero.jpg"); }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Barber Hudai",
+    "image": "logo-rond.png",
+    "telephone": "+32487763552",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Tolhuislaan 178",
+      "postalCode": "9000",
+      "addressLocality": "Gent",
+      "addressCountry": "BE"
+    },
+    "priceRange": "€",
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "09:30", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00" }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -38,7 +57,7 @@
     <div class="container">
       <img src="logo-rond.png" alt="HB Barber logo">
       <h1>Barber Hudai</h1>
-      <p>Strakke fades, verzorgde baarden · [Gemeente]</p>
+      <p>Strakke fades, verzorgde baarden · Gent</p>
       <span class="status" data-open-status></span>
       <div class="knoppen">
         <a href="#diensten" class="knop wit" data-boek>Reserveer een moment</a>
@@ -76,14 +95,11 @@
   <section>
     <div class="container">
       <div class="titel" data-anim><h2>In de zaak</h2></div>
-      <!-- TODO: foto's: style="background-image:url('fotos/1.jpg')" en tekst weghalen. Klikken = groot openen -->
+      <!-- Meer foto's: extra <div class="foto" ...> toevoegen. Klikken = groot openen -->
       <div class="galerij" data-anim>
-        <div class="foto">Foto 1</div>
-        <div class="foto">Foto 2</div>
-        <div class="foto">Foto 3</div>
-        <div class="foto">Foto 4</div>
-        <div class="foto">Foto 5</div>
-        <div class="foto">Foto 6</div>
+        <div class="foto" role="img" aria-label="Slick back met low fade" style="background-image:url('fotos/1.jpg')"></div>
+        <div class="foto" role="img" aria-label="Zijscheiding met taper fade" style="background-image:url('fotos/2.jpg')"></div>
+        <div class="foto" role="img" aria-label="Volume op top met low fade en baard" style="background-image:url('fotos/3.jpg')"></div>
       </div>
     </div>
   </section>
@@ -97,7 +113,7 @@
           <div class="avatar" style="background-image:url('logo-rond.png')"></div>
           <h3>Hudai</h3>
           <div class="rol">Eigenaar &amp; barber</div>
-          <p>[Korte tekst over Hudai: ervaring, specialiteit, wat hem typeert.]</p>
+          <p>Hudai neemt voor elke klant de tijd: eerst luisteren, dan knippen. Van een strakke fade tot een klassieke snit, afgewerkt tot in het detail.</p>
         </div>
       </div>
     </div>
@@ -107,17 +123,14 @@
     <div class="container">
       <div class="titel" data-anim>
         <h2>Wat klanten zeggen</h2>
-        <p>★★★★★ op Google</p>
+        <p>Benieuwd naar de ervaringen van anderen, of zelf tevreden?</p>
       </div>
-      <!-- TODO: ECHTE Google-reviews invullen vóór de site live gaat (nooit verzinnen) -->
-      <div class="reviews" data-anim>
-        <figure class="review"><div class="sterren">★★★★★</div><blockquote>"[Echte Google-review 1]"</blockquote><figcaption>[Naam]</figcaption></figure>
-        <figure class="review"><div class="sterren">★★★★★</div><blockquote>"[Echte Google-review 2]"</blockquote><figcaption>[Naam]</figcaption></figure>
-        <figure class="review"><div class="sterren">★★★★★</div><blockquote>"[Echte Google-review 3]"</blockquote><figcaption>[Naam]</figcaption></figure>
-      </div>
-      <div class="midden" data-anim>
-        <!-- TODO: link naar Google-bedrijfsprofiel -->
-        <a href="https://www.google.com/maps/search/?api=1&query=Barber+Hudai" class="tekstlink" target="_blank" rel="noopener">Alle reviews op Google →</a>
+      <!-- TODO: zodra er echte Google-reviews zijn: 3 <figure class="review"> blokken toevoegen (nooit verzinnen) -->
+      <div class="review-cta" data-anim>
+        <div class="sterren">★★★★★</div>
+        <p>Lees de reviews van onze klanten op Google, of laat zelf een review achter na je bezoek. Daar help je ons enorm mee.</p>
+        <!-- TODO: exacte link naar Google-bedrijfsprofiel van Hudai -->
+        <a href="https://www.google.com/maps/search/?api=1&query=Barber+Hudai+Tolhuislaan+178+Gent" class="knop" target="_blank" rel="noopener">Bekijk onze reviews op Google</a>
       </div>
     </div>
   </section>
@@ -170,8 +183,8 @@
         <p>We staan graag voor je klaar</p>
       </div>
       <div class="snel-contact" data-anim>
-        <a href="tel:+32000000000" class="knop" data-tel>📞 Bellen</a>
-        <a href="https://wa.me/32000000000" class="knop" data-whatsapp>💬 WhatsApp</a>
+        <a href="tel:+32487763552" class="knop" data-tel>📞 Bellen</a>
+        <a href="https://wa.me/32487763552" class="knop" data-whatsapp>💬 WhatsApp</a>
       </div>
       <!-- TODO: gratis formulierdienst (bv. Formspree) koppelen: action="https://formspree.io/f/JOUW-ID" -->
       <form class="formulier" action="#" method="POST" data-anim>
@@ -193,11 +206,10 @@
   <section>
     <div class="container">
       <div class="titel" data-anim><h2>Vind ons</h2></div>
-      <!-- TODO: in q= het echte adres zetten -->
       <div class="kaart-blok" data-anim>
-        <iframe src="https://maps.google.com/maps?q=Barber%20Hudai&z=15&output=embed" loading="lazy" title="Kaart Barber Hudai"></iframe>
+        <iframe src="https://maps.google.com/maps?q=Tolhuislaan%20178%2C%209000%20Gent&z=16&output=embed" loading="lazy" title="Kaart Barber Hudai"></iframe>
       </div>
-      <p class="adres">[Straat nr], [Postcode] [Gemeente]</p>
+      <p class="adres">Tolhuislaan 178, 9000 Gent</p>
     </div>
   </section>
 

@@ -91,9 +91,9 @@ section { padding: 72px 0; }
 
 /* Galerij */
 .galerij { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 640px) { .galerij { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+@media (max-width: 640px) { .galerij { gap: 6px; } }
 .galerij .foto {
-  aspect-ratio: 4 / 3; border-radius: var(--radius); background: #cfcfcc center / cover;
+  aspect-ratio: 3 / 4; border-radius: var(--radius); background: #cfcfcc center / cover;
   display: grid; place-items: center; color: #8a8a87; font-size: .85rem;
 }
 
@@ -224,3 +224,8 @@ footer a:hover { text-decoration: underline; }
 .boek-form .knop { margin-top: 4px; padding: 14px; }
 .boek-form .knop:disabled { opacity: .6; cursor: wait; }
 .vink { width: 56px; height: 56px; border-radius: 50%; background: var(--zwart); color: #fff; display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 14px; }
+
+/* ---------- Reviews: oproep naar Google ---------- */
+.review-cta { max-width: 560px; margin: 0 auto; text-align: center; background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--radius); padding: 32px 24px; }
+.review-cta .sterren { font-size: 1.4rem; letter-spacing: 4px; margin-bottom: 10px; }
+.review-cta p { color: var(--grijs); margin-bottom: 20px; }
