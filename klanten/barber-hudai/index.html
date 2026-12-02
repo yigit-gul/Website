@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- TODO: [Gemeente] invullen voor lokale vindbaarheid in Google -->
   <title>Barber Hudai | Barbershop in [Gemeente]</title>
-  <meta name="description" content="Barber Hudai in [Gemeente]: fades, herensnitten en baardverzorging met scheermes-afwerking. Bekijk prijzen en boek je afspraak.">
+  <meta name="description" content="Barber Hudai in [Gemeente]: fades, herensnitten en baardverzorging met scheermes-afwerking. Bekijk prijzen en boek je afspraak online.">
   <meta name="theme-color" content="#111111">
   <link rel="icon" type="image/png" href="favicon.png">
   <meta property="og:title" content="Barber Hudai">
-  <meta property="og:description" content="Fades, herensnitten en baardverzorging. Boek je afspraak.">
+  <meta property="og:description" content="Fades, herensnitten en baardverzorging. Boek je afspraak online.">
   <meta property="og:image" content="logo-rond.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,8 @@
 </head>
 <body>
 
+  <div id="melding" class="melding" hidden></div>
+
   <nav class="nav">
     <div class="container">
       <a href="#" class="logo"><img src="logo-rond.png" alt="">Barber Hudai</a>
@@ -27,8 +29,7 @@
         <a href="#diensten">Diensten</a>
         <a href="#uren">Uren</a>
         <a href="#contact">Contact</a>
-        <!-- TODO: link naar boekingspagina (bv. Knipit) -->
-        <a href="#diensten" class="knop">Boek nu</a>
+        <a href="#diensten" class="knop" data-boek>Boek nu</a>
       </div>
     </div>
   </nav>
@@ -40,7 +41,7 @@
       <p>Strakke fades, verzorgde baarden · [Gemeente]</p>
       <span class="status" data-open-status></span>
       <div class="knoppen">
-        <a href="#diensten" class="knop wit">Reserveer een moment</a>
+        <a href="#diensten" class="knop wit" data-boek>Reserveer een moment</a>
         <a href="#diensten" class="knop licht">Diensten &amp; prijzen</a>
       </div>
     </div>
@@ -48,24 +49,24 @@
 
   <section id="diensten">
     <div class="container">
-      <div class="titel">
+      <div class="titel" data-anim>
         <h2>Diensten &amp; prijzen</h2>
         <p>Vakwerk tot in het kleinste detail</p>
       </div>
-      <!-- TODO: echte diensten/prijzen/duur van Hudai. "Boek"-links naar boekingspagina -->
-      <div class="diensten">
-        <div class="dienst"><h3>Herensnit</h3><span class="prijs">€20</span><span class="duur">30 min</span><a class="boek" href="#contact">Boek →</a></div>
-        <div class="dienst"><h3>Skin fade</h3><span class="prijs">€22</span><span class="duur">40 min</span><a class="boek" href="#contact">Boek →</a></div>
-        <div class="dienst"><h3>Baard trimmen</h3><span class="prijs">€12</span><span class="duur">20 min</span><a class="boek" href="#contact">Boek →</a></div>
-        <div class="dienst"><h3>Snit + baard</h3><span class="prijs">€30</span><span class="duur">50 min</span><a class="boek" href="#contact">Boek →</a></div>
-        <div class="dienst"><h3>Hot towel shave</h3><span class="prijs">€20</span><span class="duur">30 min</span><a class="boek" href="#contact">Boek →</a></div>
-        <div class="dienst"><h3>Kindersnit</h3><span class="prijs">€15</span><span class="duur">25 min</span><a class="boek" href="#contact">Boek →</a></div>
+      <!-- Met Supabase worden deze automatisch vervangen door wat Hudai in /beheer invult -->
+      <div class="diensten" id="diensten-lijst" data-anim>
+        <div class="dienst"><h3>Herensnit</h3><span class="prijs">€20</span><span class="duur">30 min</span><a class="boek" href="#contact" data-boek="1">Boek →</a></div>
+        <div class="dienst"><h3>Skin fade</h3><span class="prijs">€22</span><span class="duur">40 min</span><a class="boek" href="#contact" data-boek="2">Boek →</a></div>
+        <div class="dienst"><h3>Baard trimmen</h3><span class="prijs">€12</span><span class="duur">20 min</span><a class="boek" href="#contact" data-boek="3">Boek →</a></div>
+        <div class="dienst"><h3>Snit + baard</h3><span class="prijs">€30</span><span class="duur">50 min</span><a class="boek" href="#contact" data-boek="4">Boek →</a></div>
+        <div class="dienst"><h3>Hot towel shave</h3><span class="prijs">€20</span><span class="duur">30 min</span><a class="boek" href="#contact" data-boek="5">Boek →</a></div>
+        <div class="dienst"><h3>Kindersnit</h3><span class="prijs">€15</span><span class="duur">25 min</span><a class="boek" href="#contact" data-boek="6">Boek →</a></div>
       </div>
     </div>
   </section>
 
   <section class="verhaal">
-    <div class="container">
+    <div class="container" data-anim>
       <div class="titel"><h2>Over de zaak</h2></div>
       <!-- TODO: echt verhaal van Hudai -->
       <p>Bij Barber Hudai draait alles om precisie en rust. Neem plaats, ontspan, en laat je knippen door iemand die oog heeft voor elk detail, van een scherpe skin fade tot een klassieke snit afgewerkt met het scheermes.</p>
@@ -74,9 +75,9 @@
 
   <section>
     <div class="container">
-      <div class="titel"><h2>In de zaak</h2></div>
-      <!-- TODO: foto's: style="background-image:url('fotos/1.jpg')" en tekst weghalen -->
-      <div class="galerij">
+      <div class="titel" data-anim><h2>In de zaak</h2></div>
+      <!-- TODO: foto's: style="background-image:url('fotos/1.jpg')" en tekst weghalen. Klikken = groot openen -->
+      <div class="galerij" data-anim>
         <div class="foto">Foto 1</div>
         <div class="foto">Foto 2</div>
         <div class="foto">Foto 3</div>
@@ -89,8 +90,8 @@
 
   <section>
     <div class="container">
-      <div class="titel"><h2>De barber</h2></div>
-      <div class="team">
+      <div class="titel" data-anim><h2>De barber</h2></div>
+      <div class="team" data-anim>
         <div class="lid">
           <!-- TODO: foto van Hudai: style="background-image:url('fotos/hudai.jpg')" -->
           <div class="avatar" style="background-image:url('logo-rond.png')"></div>
@@ -102,35 +103,78 @@
     </div>
   </section>
 
+  <section>
+    <div class="container">
+      <div class="titel" data-anim>
+        <h2>Wat klanten zeggen</h2>
+        <p>★★★★★ op Google</p>
+      </div>
+      <!-- TODO: ECHTE Google-reviews invullen vóór de site live gaat (nooit verzinnen) -->
+      <div class="reviews" data-anim>
+        <figure class="review"><div class="sterren">★★★★★</div><blockquote>"[Echte Google-review 1]"</blockquote><figcaption>[Naam]</figcaption></figure>
+        <figure class="review"><div class="sterren">★★★★★</div><blockquote>"[Echte Google-review 2]"</blockquote><figcaption>[Naam]</figcaption></figure>
+        <figure class="review"><div class="sterren">★★★★★</div><blockquote>"[Echte Google-review 3]"</blockquote><figcaption>[Naam]</figcaption></figure>
+      </div>
+      <div class="midden" data-anim>
+        <!-- TODO: link naar Google-bedrijfsprofiel -->
+        <a href="https://www.google.com/maps/search/?api=1&query=Barber+Hudai" class="tekstlink" target="_blank" rel="noopener">Alle reviews op Google →</a>
+      </div>
+    </div>
+  </section>
+
   <section id="uren">
     <div class="container">
-      <div class="titel"><h2>Openingstijden</h2></div>
-      <div class="uren-kaart">
-        <!-- TODO: echte uren. data-dag: 1=ma … 6=za, 0=zo. Gesloten dagen mogen weg of data-uren="" -->
-        <table class="uren">
+      <div class="titel" data-anim><h2>Openingstijden</h2></div>
+      <div class="uren-kaart" data-anim>
+        <!-- Met Supabase automatisch uit /beheer. Zonder: hier aanpassen. data-dag: 1=ma … 6=za, 0=zo -->
+        <table class="uren"><tbody id="uren-tabel">
           <tr data-dag="2" data-uren="09:30-19:00"><td>dinsdag</td><td>09:30 — 19:00</td></tr>
           <tr data-dag="3" data-uren="09:30-19:00"><td>woensdag</td><td>09:30 — 19:00</td></tr>
           <tr data-dag="4" data-uren="09:30-19:00"><td>donderdag</td><td>09:30 — 19:00</td></tr>
           <tr data-dag="5" data-uren="09:30-19:00"><td>vrijdag</td><td>09:30 — 19:00</td></tr>
           <tr data-dag="6" data-uren="09:00-17:00"><td>zaterdag</td><td>09:00 — 17:00</td></tr>
-        </table>
+        </tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-sectie">
+    <div class="container">
+      <div class="titel" data-anim><h2>Veelgestelde vragen</h2></div>
+      <!-- TODO: antwoorden checken met Hudai -->
+      <div class="faq" data-anim>
+        <details>
+          <summary>Moet ik een afspraak maken?</summary>
+          <p>Liefst wel, dan ben je zeker van je plek. Binnenlopen mag ook: als er een stoel vrij is, helpen we je meteen.</p>
+        </details>
+        <details>
+          <summary>Hoe annuleer of verzet ik mijn afspraak?</summary>
+          <p>Stuur ons een berichtje via WhatsApp of bel even, liefst minstens 24 uur op voorhand. Zo kunnen we je plek aan iemand anders geven.</p>
+        </details>
+        <details>
+          <summary>Hoe kan ik betalen?</summary>
+          <p>Cash of met Bancontact / Payconiq.</p>
+        </details>
+        <details>
+          <summary>Knippen jullie ook kinderen?</summary>
+          <p>Zeker. Kinderen tot 12 jaar knippen we aan een verlaagd tarief.</p>
+        </details>
       </div>
     </div>
   </section>
 
   <section id="contact">
     <div class="container">
-      <div class="titel">
+      <div class="titel" data-anim>
         <h2>Even bellen of mailen?</h2>
         <p>We staan graag voor je klaar</p>
       </div>
-      <!-- TODO: telefoon en WhatsApp invullen -->
-      <div class="snel-contact">
-        <a href="tel:+32000000000" class="knop">📞 Bellen</a>
-        <a href="https://wa.me/32000000000" class="knop">💬 WhatsApp</a>
+      <div class="snel-contact" data-anim>
+        <a href="tel:+32000000000" class="knop" data-tel>📞 Bellen</a>
+        <a href="https://wa.me/32000000000" class="knop" data-whatsapp>💬 WhatsApp</a>
       </div>
       <!-- TODO: gratis formulierdienst (bv. Formspree) koppelen: action="https://formspree.io/f/JOUW-ID" -->
-      <form class="formulier" action="#" method="POST">
+      <form class="formulier" action="#" method="POST" data-anim>
         <div><label for="naam">Je naam *</label><input id="naam" name="naam" placeholder="Je naam" required></div>
         <div><label for="onderwerp">Onderwerp</label>
           <select id="onderwerp" name="onderwerp">
@@ -148,9 +192,9 @@
 
   <section>
     <div class="container">
-      <div class="titel"><h2>Vind ons</h2></div>
+      <div class="titel" data-anim><h2>Vind ons</h2></div>
       <!-- TODO: in q= het echte adres zetten -->
-      <div class="kaart-blok">
+      <div class="kaart-blok" data-anim>
         <iframe src="https://maps.google.com/maps?q=Barber%20Hudai&z=15&output=embed" loading="lazy" title="Kaart Barber Hudai"></iframe>
       </div>
       <p class="adres">[Straat nr], [Postcode] [Gemeente]</p>
@@ -167,8 +211,52 @@
     </div>
   </footer>
 
-  <a href="#diensten" class="knop zwevend">Boek een afspraak</a>
+  <a href="#diensten" class="knop zwevend" data-boek>Boek een afspraak</a>
 
-  <script src="script.js"></script>
+  <!-- Fotoviewer -->
+  <dialog id="viewer" class="viewer" aria-label="Foto"><img alt=""></dialog>
+
+  <!-- Online boeken (werkt zodra Supabase in config.js staat) -->
+  <dialog id="boek-dialog" class="boek-dialog" aria-label="Afspraak boeken">
+    <button type="button" class="sluit" data-sluit aria-label="Sluiten">✕</button>
+    <p class="boek-fout" role="alert" hidden></p>
+
+    <div class="stap" data-stap="1">
+      <h2>Kies een dienst</h2>
+      <div id="boek-diensten" class="keuzes"></div>
+    </div>
+
+    <div class="stap" data-stap="2" hidden>
+      <button type="button" class="terug" data-terug="1">← Andere dienst</button>
+      <h2>Kies een moment</h2>
+      <p id="boek-gekozen" class="sub"></p>
+      <div id="boek-dagen" class="dagen"></div>
+      <div id="boek-tijden" class="tijden"></div>
+    </div>
+
+    <div class="stap" data-stap="3" hidden>
+      <button type="button" class="terug" data-terug="2">← Ander moment</button>
+      <h2>Jouw gegevens</h2>
+      <p id="boek-samenvatting" class="samenvatting"></p>
+      <form id="boek-form" class="boek-form">
+        <label>Naam *<input id="b-naam" required maxlength="80" autocomplete="name"></label>
+        <label>Telefoon *<input id="b-tel" type="tel" required minlength="6" maxlength="30" autocomplete="tel" placeholder="04.. .. .. .."></label>
+        <label>E-mail <small>(optioneel)</small><input id="b-email" type="email" maxlength="120" autocomplete="email"></label>
+        <label>Opmerking <small>(optioneel)</small><textarea id="b-opmerking" maxlength="500" rows="2"></textarea></label>
+        <button type="submit" class="knop">Afspraak bevestigen</button>
+      </form>
+    </div>
+
+    <div class="stap" data-stap="4" hidden>
+      <div class="vink">✓</div>
+      <h2>Tot dan!</h2>
+      <p id="boek-bevestiging" class="samenvatting"></p>
+      <p class="sub">Kan je toch niet komen? Laat het ons even weten via WhatsApp of telefoon.</p>
+      <button type="button" class="knop" data-sluit>Sluiten</button>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { margin: 0; background: var(--achtergrond); color: var(--tekst); font-family: var(--font); line-height: 1.6; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
@@ -148,3 +149,78 @@ footer a:hover { text-decoration: underline; }
 /* Zwevende boekknop op gsm */
 .zwevend { position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 60; display: none; box-shadow: 0 10px 30px rgba(0,0,0,.35); padding: 14px; border-radius: 999px; }
 @media (max-width: 640px) { .zwevend { display: flex; } }
+
+/* ---------- Meldingsbalk (bv. vakantie) ---------- */
+.melding { background: var(--zwart); color: #fff; text-align: center; padding: 10px 16px; font-size: .9rem; font-weight: 600; }
+
+/* ---------- Animaties bij scrollen ---------- */
+.anim [data-anim] { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.anim [data-anim].zichtbaar { opacity: 1; transform: none; }
+
+/* ---------- Galerij: klikbaar + viewer ---------- */
+.galerij .foto.klikbaar { cursor: zoom-in; transition: transform .3s, filter .3s; }
+.galerij .foto.klikbaar:hover { transform: scale(1.02); filter: brightness(1.05); }
+.viewer { padding: 0; border: 0; background: transparent; max-width: 92vw; max-height: 90vh; }
+.viewer::backdrop { background: rgba(0,0,0,.88); }
+.viewer img { max-width: 92vw; max-height: 90vh; border-radius: var(--radius); cursor: zoom-out; }
+
+/* ---------- Reviews ---------- */
+.reviews { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.review { margin: 0; background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--radius); padding: 24px; }
+.review .sterren { letter-spacing: 2px; margin-bottom: 10px; }
+.review blockquote { margin: 0 0 14px; font-size: .98rem; }
+.review figcaption { font-size: .85rem; color: var(--grijs); font-weight: 600; }
+.midden { text-align: center; margin-top: 24px; }
+.tekstlink { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 680px; margin: 0 auto; display: grid; gap: 10px; }
+.faq details { background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--radius); padding: 0 20px; }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding-bottom: 16px; color: var(--grijs); }
+
+/* ---------- Boekvenster ---------- */
+.boek-dialog {
+  width: min(520px, 100% - 24px); max-height: min(720px, 100dvh - 24px); padding: 28px 24px 24px;
+  border: 0; border-radius: 16px; background: var(--achtergrond); color: var(--tekst);
+  box-shadow: 0 30px 80px rgba(0,0,0,.4);
+}
+.boek-dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(3px); }
+.boek-dialog h2 { font-size: 1.4rem; margin-bottom: 16px; }
+.boek-dialog .sub { color: var(--grijs); font-size: .9rem; margin: -8px 0 16px; }
+.boek-dialog .sluit { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--rand); cursor: pointer; font-size: 1rem; }
+.boek-dialog .terug { border: 0; background: none; padding: 0; margin-bottom: 12px; color: var(--grijs); cursor: pointer; font: inherit; font-size: .9rem; }
+.boek-fout { background: #fee2e2; color: #991b1b; padding: 10px 14px; border-radius: 8px; font-size: .9rem; margin-bottom: 14px; }
+.keuzes { display: grid; gap: 8px; }
+.keuze {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: left;
+  padding: 14px 16px; border: 1px solid var(--rand); border-left: 3px solid var(--zwart); border-radius: var(--radius);
+  background: var(--kaart); cursor: pointer; font: inherit; color: inherit;
+}
+.keuze:hover { border-color: var(--zwart); }
+.keuze small { display: block; color: var(--grijs); font-size: .8rem; }
+.keuze .prijs { font-weight: 700; }
+.dagen { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; scroll-snap-type: x mandatory; }
+.dag {
+  flex: 0 0 64px; scroll-snap-align: start; display: grid; justify-items: center; gap: 2px; padding: 10px 0;
+  border: 1px solid var(--rand); border-radius: 10px; background: var(--kaart); cursor: pointer; font: inherit; color: inherit;
+}
+.dag small { font-size: .7rem; color: var(--grijs); text-transform: lowercase; }
+.dag strong { font-size: 1.15rem; }
+.dag.actief { background: var(--zwart); color: #fff; border-color: var(--zwart); }
+.dag.actief small { color: #bbb; }
+.tijden { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.tijden p { grid-column: 1 / -1; color: var(--grijs); font-size: .9rem; }
+.tijd { padding: 10px 0; border: 1px solid var(--rand); border-radius: 8px; background: var(--kaart); cursor: pointer; font: inherit; font-weight: 600; color: inherit; }
+.tijd:hover { background: var(--zwart); color: #fff; border-color: var(--zwart); }
+.samenvatting { background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; line-height: 1.5; }
+.boek-form { display: grid; gap: 12px; }
+.boek-form label { display: grid; gap: 4px; font-size: .85rem; font-weight: 600; }
+.boek-form small { font-weight: 400; color: var(--grijs); }
+.boek-form input, .boek-form textarea { padding: 11px 12px; border: 1px solid var(--rand); border-radius: 8px; background: var(--kaart); font: inherit; font-weight: 400; }
+.boek-form .knop { margin-top: 4px; padding: 14px; }
+.boek-form .knop:disabled { opacity: .6; cursor: wait; }
+.vink { width: 56px; height: 56px; border-radius: 50%; background: var(--zwart); color: #fff; display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 14px; }

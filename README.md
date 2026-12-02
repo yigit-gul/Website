@@ -11,6 +11,8 @@ Gewone HTML/CSS: geen build-stap, gratis te hosten.
 | `demos/kapper/` | Voorbeeld: Kapsalon Bloom (fictief) |
 | `demos/pitta/` | Voorbeeld: Pitta Tarik (fictief) |
 | `index.html` | Overzicht van alle demo's, je portfolio om te tonen |
+| `klanten/` | Echte klanten (één map per klant) |
+| `supabase/` | Database-scripts voor klanten met online boeken |
 
 ## Nieuwe klant in 5 stappen
 

@@ -1,0 +1,271 @@
+/* Barber Hudai: openingsstatus, animaties, fotoviewer, live gegevens en online boeken */
+(function () {
+  "use strict";
+
+  var cfg = window.SITE_CONFIG || {};
+  var DAGEN = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
+  var MAANDEN = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  var db = null;          // Supabase-client (als geconfigureerd)
+  var data = { diensten: [], uren: [], instellingen: null };
+
+  /* ---------- Hulpjes ---------- */
+  function toMin(t) { var p = String(t).split(":"); return Number(p[0]) * 60 + Number(p[1] || 0); }
+  function hhmm(t) { return String(t).slice(0, 5); }
+  function euro(n) { return "€" + (Number(n) % 1 ? Number(n).toFixed(2).replace(".", ",") : Number(n)); }
+  function isoDatum(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------- Jaartal + telefoonlinks ---------- */
+  $$("[data-jaar]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  if (cfg.telefoon) $$("a[data-tel]").forEach(function (a) { a.href = "tel:" + cfg.telefoon; });
+  if (cfg.whatsapp) $$("a[data-whatsapp]").forEach(function (a) { a.href = "https://wa.me/" + cfg.whatsapp; });
+
+  /* ---------- Openingsstatus + vandaag markeren ---------- */
+  function updateStatus() {
+    var nu = new Date(), dag = nu.getDay(), min = nu.getHours() * 60 + nu.getMinutes();
+    var open = false;
+    $$(".uren tr[data-dag]").forEach(function (rij) {
+      var isVandaag = Number(rij.dataset.dag) === dag;
+      rij.classList.toggle("vandaag", isVandaag);
+      if (!isVandaag) return;
+      open = (rij.dataset.uren || "").split(",").some(function (blok) {
+        var d = blok.split("-");
+        return d.length === 2 && min >= toMin(d[0]) && min < toMin(d[1]);
+      });
+    });
+    var st = $("[data-open-status]");
+    if (st) {
+      st.textContent = open ? "● Nu open" : "● Nu gesloten";
+      st.style.color = open ? "#15803d" : "#b91c1c";
+    }
+  }
+  updateStatus();
+
+  /* ---------- Animaties bij scrollen ---------- */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) {
+        if (it.isIntersecting) { it.target.classList.add("zichtbaar"); io.unobserve(it.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.documentElement.classList.add("anim");
+    $$("[data-anim]").forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- Fotoviewer ---------- */
+  var viewer = $("#viewer");
+  $$(".galerij .foto").forEach(function (f) {
+    var bg = f.style.backgroundImage;
+    if (!bg || bg === "none") return; // nog geen echte foto
+    f.classList.add("klikbaar");
+    f.setAttribute("tabindex", "0");
+    f.setAttribute("role", "button");
+    function open() {
+      $("img", viewer).src = bg.slice(5, -2).replace(/\\"/g, '"');
+      viewer.showModal();
+    }
+    f.addEventListener("click", open);
+    f.addEventListener("keydown", function (e) { if (e.key === "Enter") open(); });
+  });
+  if (viewer) viewer.addEventListener("click", function () { viewer.close(); });
+
+  /* ---------- Supabase: live gegevens ---------- */
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+    // Geen online boeken: boekknoppen bellen gewoon
+    $$("[data-boek]").forEach(function (a) { if (cfg.telefoon) a.href = "tel:" + cfg.telefoon; });
+    return;
+  }
+
+  var s = document.createElement("script");
+  s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+  s.onload = start;
+  s.onerror = function () { console.warn("Supabase kon niet laden; statische gegevens blijven staan."); };
+  document.head.appendChild(s);
+
+  function start() {
+    db = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+    Promise.all([
+      db.from("diensten").select("id,naam,prijs,duur_min").eq("actief", true).order("volgorde"),
+      db.from("openingsuren").select("*"),
+      db.from("instellingen").select("*").eq("id", 1).maybeSingle()
+    ]).then(function (r) {
+      if (r[0].error || r[1].error) throw r[0].error || r[1].error;
+      data.diensten = r[0].data || [];
+      data.uren = r[1].data || [];
+      data.instellingen = r[2].data || {};
+      renderDiensten();
+      renderUren();
+      renderMelding();
+      updateStatus();
+      koppelBoekknoppen();
+    }).catch(function (e) { console.warn("Gegevens laden mislukt:", e); });
+  }
+
+  function renderDiensten() {
+    var lijst = $("#diensten-lijst");
+    if (!lijst || !data.diensten.length) return;
+    lijst.innerHTML = data.diensten.map(function (d) {
+      return '<div class="dienst"><h3>' + esc(d.naam) + '</h3><span class="prijs">' + euro(d.prijs) +
+        '</span><span class="duur">' + d.duur_min + ' min</span><a class="boek" href="#" data-boek="' + d.id + '">Boek →</a></div>';
+    }).join("");
+  }
+
+  function renderUren() {
+    var tabel = $("#uren-tabel");
+    if (!tabel || !data.uren.length) return;
+    var volgorde = [1, 2, 3, 4, 5, 6, 0];
+    tabel.innerHTML = volgorde.map(function (dag) {
+      var u = data.uren.find(function (x) { return x.dag === dag; });
+      if (!u || !u.open) return "";
+      return '<tr data-dag="' + dag + '" data-uren="' + hhmm(u.open) + "-" + hhmm(u.sluit) + '"><td>' + DAGEN[dag] +
+        "</td><td>" + hhmm(u.open) + " — " + hhmm(u.sluit) + "</td></tr>";
+    }).join("");
+  }
+
+  function renderMelding() {
+    var m = data.instellingen && data.instellingen.melding;
+    var el = $("#melding");
+    if (!el) return;
+    if (m) { el.textContent = m; el.hidden = false; } else { el.hidden = true; }
+  }
+
+  /* ---------- Online boeken ---------- */
+  var dlg = $("#boek-dialog");
+  var keuze = { dienst: null, datum: null, tijd: null };
+
+  function koppelBoekknoppen() {
+    if (data.instellingen && data.instellingen.boeken_aan === false) {
+      $$("[data-boek]").forEach(function (a) { if (cfg.telefoon) a.href = "tel:" + cfg.telefoon; });
+      return;
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-boek]");
+      if (!a) return;
+      e.preventDefault();
+      openBoeken(a.dataset.boek ? Number(a.dataset.boek) : null);
+    });
+  }
+
+  function stap(n) {
+    $$(".stap", dlg).forEach(function (el) { el.hidden = el.dataset.stap !== String(n); });
+    $(".boek-fout", dlg).hidden = true;
+    dlg.scrollTop = 0;
+  }
+  function fout(msg) { var f = $(".boek-fout", dlg); f.textContent = msg; f.hidden = false; }
+
+  function openBoeken(dienstId) {
+    keuze = { dienst: null, datum: null, tijd: null };
+    $("#boek-diensten").innerHTML = data.diensten.map(function (d) {
+      return '<button type="button" class="keuze" data-id="' + d.id + '"><span><strong>' + esc(d.naam) +
+        '</strong><small>' + d.duur_min + ' min</small></span><span class="prijs">' + euro(d.prijs) + "</span></button>";
+    }).join("");
+    dlg.showModal();
+    var d = dienstId && data.diensten.find(function (x) { return x.id === dienstId; });
+    if (d) kiesDienst(d); else stap(1);
+  }
+
+  $("#boek-diensten").addEventListener("click", function (e) {
+    var b = e.target.closest(".keuze");
+    if (!b) return;
+    kiesDienst(data.diensten.find(function (x) { return x.id === Number(b.dataset.id); }));
+  });
+
+  function kiesDienst(d) {
+    keuze.dienst = d;
+    $("#boek-gekozen").textContent = d.naam + " · " + d.duur_min + " min · " + euro(d.prijs);
+    renderDagen();
+    stap(2);
+  }
+
+  function dagOpen(datum) {
+    var ins = data.instellingen || {};
+    var iso = isoDatum(datum);
+    if (ins.gesloten_van && iso >= ins.gesloten_van && iso <= (ins.gesloten_tot || ins.gesloten_van)) return false;
+    var u = data.uren.find(function (x) { return x.dag === datum.getDay(); });
+    return !!(u && u.open);
+  }
+
+  function renderDagen() {
+    var max = Math.min((data.instellingen && data.instellingen.dagen_vooruit) || 30, 60);
+    var html = "", eerste = null, d = new Date();
+    for (var i = 0; i <= max; i++) {
+      var dag = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+      if (!dagOpen(dag)) continue;
+      var iso = isoDatum(dag);
+      if (!eerste) eerste = iso;
+      html += '<button type="button" class="dag" data-datum="' + iso + '"><small>' +
+        (i === 0 ? "vandaag" : i === 1 ? "morgen" : DAGEN[dag.getDay()].slice(0, 2)) +
+        "</small><strong>" + dag.getDate() + "</strong><small>" + MAANDEN[dag.getMonth()] + "</small></button>";
+    }
+    $("#boek-dagen").innerHTML = html || "<p>Er zijn momenteel geen dagen beschikbaar.</p>";
+    if (eerste) kiesDag(eerste);
+  }
+
+  $("#boek-dagen").addEventListener("click", function (e) {
+    var b = e.target.closest(".dag");
+    if (b) kiesDag(b.dataset.datum);
+  });
+
+  function kiesDag(iso) {
+    keuze.datum = iso;
+    $$("#boek-dagen .dag").forEach(function (b) { b.classList.toggle("actief", b.dataset.datum === iso); });
+    var tijden = $("#boek-tijden");
+    tijden.innerHTML = '<p class="laden">Beschikbare tijden laden…</p>';
+    db.rpc("beschikbare_tijden", { p_dienst_id: keuze.dienst.id, p_datum: iso }).then(function (r) {
+      if (keuze.datum !== iso) return; // intussen andere dag gekozen
+      if (r.error) { tijden.innerHTML = "<p>Kon de tijden niet laden. Probeer opnieuw.</p>"; return; }
+      var lijst = (r.data || []).map(function (x) { return hhmm(typeof x === "string" ? x : x.beschikbare_tijden); });
+      tijden.innerHTML = lijst.length
+        ? lijst.map(function (t) { return '<button type="button" class="tijd" data-tijd="' + t + '">' + t + "</button>"; }).join("")
+        : "<p>Geen vrije momenten meer op deze dag. Kies een andere dag.</p>";
+    });
+  }
+
+  $("#boek-tijden").addEventListener("click", function (e) {
+    var b = e.target.closest(".tijd");
+    if (!b) return;
+    keuze.tijd = b.dataset.tijd;
+    var d = new Date(keuze.datum + "T00:00:00");
+    $("#boek-samenvatting").innerHTML = "<strong>" + esc(keuze.dienst.naam) + "</strong><br>" +
+      DAGEN[d.getDay()] + " " + d.getDate() + " " + MAANDEN[d.getMonth()] + " om " + keuze.tijd +
+      " · " + euro(keuze.dienst.prijs);
+    stap(3);
+    $("#b-naam").focus();
+  });
+
+  $$("[data-terug]", dlg).forEach(function (b) {
+    b.addEventListener("click", function () { stap(Number(b.dataset.terug)); });
+  });
+  $$("[data-sluit]", dlg).forEach(function (b) { b.addEventListener("click", function () { dlg.close(); }); });
+
+  $("#boek-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var knop = $("button[type=submit]", e.target);
+    knop.disabled = true; knop.textContent = "Bezig…";
+    db.rpc("boek_afspraak", {
+      p_dienst_id: keuze.dienst.id, p_datum: keuze.datum, p_tijd: keuze.tijd,
+      p_naam: $("#b-naam").value, p_telefoon: $("#b-tel").value,
+      p_email: $("#b-email").value || null, p_opmerking: $("#b-opmerking").value || null
+    }).then(function (r) {
+      knop.disabled = false; knop.textContent = "Afspraak bevestigen";
+      if (r.error) {
+        fout(r.error.message || "Er ging iets mis. Probeer opnieuw of bel ons.");
+        if (/beschikbaar|geboekt/.test(r.error.message || "")) { kiesDag(keuze.datum); stap(2); fout(r.error.message); }
+        return;
+      }
+      $("#boek-bevestiging").innerHTML = $("#boek-samenvatting").innerHTML;
+      e.target.reset();
+      stap(4);
+    });
+  });
+})();
