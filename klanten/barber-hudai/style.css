@@ -174,7 +174,7 @@ section { padding: 72px 0; }
 /* Team */
 .team { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .lid { width: min(300px, 100%); text-align: center; background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--radius); padding: 28px 22px; }
-.lid .avatar { width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%; background: var(--zwart) center / cover; }
+.lid .avatar { width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%; background: var(--zwart) center / cover; box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--rand), 0 12px 30px rgba(0,0,0,.12); }
 .lid h3 { font-size: 1.05rem; }
 .lid .rol { margin: 4px 0 10px; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--grijs); }
 .lid p { font-size: .9rem; color: var(--grijs); }
