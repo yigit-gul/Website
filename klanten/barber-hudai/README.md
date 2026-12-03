@@ -74,6 +74,12 @@ select id, status_code, left(content, 300) from net._http_response order by id d
 - Zolang het script niet uitgevoerd is, opent het formulier WhatsApp met het bericht al ingevuld.
 - Tegen spam: een verborgen veld voor robots, en maximaal 15 berichten per uur.
 
+## Tijd blokkeren (snel sluiten)
+
+In het beheer: **Afspraken → ⛔ Tijd blokkeren**. Kies "Komend uur", "Komende 2 uur", "Rest van vandaag" of "Hele dag", of vul zelf de uren in.
+Klanten kunnen dan in die periode niet online boeken. Met **Opheffen** wordt de periode weer vrij.
+Voer eenmalig `supabase/barber-hudai-blokkeren.sql` uit, anders komt er bij elke blokkering een boekingsmail.
+
 ## Wat er beveiligd is (getest)
 
 - **Geen dubbele boekingen:** twee afspraken kunnen nooit overlappen, ook niet als twee mensen tegelijk boeken.

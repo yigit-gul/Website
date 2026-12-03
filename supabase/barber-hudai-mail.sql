@@ -91,4 +91,5 @@ end $$;
 
 drop trigger if exists mail_na_boeking on afspraken;
 create trigger mail_na_boeking after insert on afspraken
-  for each row execute function mail_bij_boeking();
+  for each row when (not (new.dienst_id is null and new.dienst_naam = 'Geblokkeerd'))  -- geen mail bij "tijd blokkeren"
+  execute function mail_bij_boeking();

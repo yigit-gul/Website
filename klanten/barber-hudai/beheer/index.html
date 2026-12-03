@@ -81,7 +81,18 @@
     .knop.rood:hover { background: #fee2e2; }
     .knop.grijs { background: transparent; color: var(--tekst); border-color: var(--rand); }
     .leeg { color: var(--grijs); text-align: center; padding: 28px 0; }
-    .nieuw-blok { margin-top: 16px; border-top: 1px solid var(--rand); padding-top: 14px; }
+    .acties-boven { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .acties-boven details { flex: 1 1 260px; }
+    .acties-boven details[open] { flex-basis: 100%; }
+    .acties-boven summary { list-style: none; cursor: pointer; }
+    .acties-boven summary::-webkit-details-marker { display: none; }
+    .acties-boven form { margin-top: 12px; background: #fff; border: 1px solid var(--rand); border-radius: 12px; padding: 14px; }
+    .knop.blok-knop { background: #fff; color: #991b1b; border-color: #fca5a5; }
+    .snel { display: flex; gap: 6px; flex-wrap: wrap; }
+    .snel button { padding: 8px 12px; border: 1px solid var(--rand); border-radius: 999px; background: var(--achtergrond); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; color: inherit; }
+    .snel button:hover { border-color: var(--zwart); }
+    .afspraak.blok { border-left-color: #991b1b; background: repeating-linear-gradient(135deg, #fff, #fff 10px, #fdf2f2 10px, #fdf2f2 20px); }
+    .afspraak.blok .wie { color: #991b1b; }
     @media (max-width: 560px) {
       .samenvat { gap: 6px; }
       .stat { padding: 10px; }
@@ -154,17 +165,9 @@
         <div class="volgende" id="volgende" hidden></div>
 
         <div class="paneel">
-          <div class="dagen" id="dagen" role="tablist" aria-label="Kies een dag"></div>
-          <div class="hulpbalk">
-            <input type="search" id="zoek" placeholder="Zoek op naam of telefoon…" aria-label="Zoeken">
-            <label><input type="checkbox" id="toon-geannuleerd"> geannuleerd tonen</label>
-          </div>
-          <div class="lijstkop"><h2 id="lijst-titel">Vandaag</h2><span class="som" id="lijst-som"></span></div>
-          <div id="afspraken-lijst"><p class="leeg">Laden…</p></div>
-
-          <div class="nieuw-blok">
+          <div class="acties-boven">
             <details id="nieuw-details">
-              <summary class="knop klein" style="display:inline-flex">+ Afspraak toevoegen (telefonisch)</summary>
+              <summary class="knop">+ Afspraak toevoegen</summary>
               <form id="nieuwe-afspraak" class="rij" style="margin-top:14px">
                 <label class="veld">Dienst<select id="n-dienst" required></select></label>
                 <div class="twee">
@@ -179,7 +182,34 @@
                 <div><button class="knop" type="submit">Toevoegen</button></div>
               </form>
             </details>
+            <details id="blok-details">
+              <summary class="knop blok-knop">⛔ Tijd blokkeren</summary>
+              <form id="blok-form" class="rij">
+                <div class="snel" aria-label="Snel kiezen">
+                  <button type="button" data-snel="60">Komend uur</button>
+                  <button type="button" data-snel="120">Komende 2 uur</button>
+                  <button type="button" data-snel="rest">Rest van vandaag</button>
+                  <button type="button" data-snel="dag">Hele dag</button>
+                </div>
+                <label class="veld">Datum<input id="b-datum" type="date" required></label>
+                <div class="twee">
+                  <label class="veld">Van<input id="b-van" type="time" step="300" required></label>
+                  <label class="veld">Tot<input id="b-tot" type="time" step="300" required></label>
+                </div>
+                <label class="veld">Reden (alleen voor jou zichtbaar)<input id="b-reden" placeholder="bv. Dokter, pauze, privé"></label>
+                <div><button class="knop" type="submit">Blokkeren</button></div>
+                <p style="margin:0;font-size:.82rem;color:var(--grijs)">Klanten kunnen in deze periode niet online boeken. Bestaande afspraken blijven staan.</p>
+              </form>
+            </details>
           </div>
+          <div class="dagen" id="dagen" role="tablist" aria-label="Kies een dag"></div>
+          <div class="hulpbalk">
+            <input type="search" id="zoek" placeholder="Zoek op naam of telefoon…" aria-label="Zoeken">
+            <label><input type="checkbox" id="toon-geannuleerd"> geannuleerd tonen</label>
+          </div>
+          <div class="lijstkop"><h2 id="lijst-titel">Vandaag</h2><span class="som" id="lijst-som"></span></div>
+          <div id="afspraken-lijst"><p class="leeg">Laden…</p></div>
+
         </div>
       </section>
 
@@ -233,6 +263,6 @@
 
   <script src="../config.js?v=9"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="beheer.js?v=8"></script>
+  <script src="beheer.js?v=10"></script>
 </body>
 </html>

@@ -75,7 +75,9 @@
 
   /* ---------- Afspraken ---------- */
   var MAAND_KORT = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
-  var afspraken = [], openUren = {}, gekozenDag = null, AANTAL_DAGEN = 21;
+  var afspraken = [], openUren = {}, openTijden = {}, gekozenDag = null, AANTAL_DAGEN = 21;
+  var BLOK = "Geblokkeerd"; // afspraak zonder dienst = tijd geblokkeerd door de zaak
+  function isBlok(a) { return !a.dienst_id && a.dienst_naam === BLOK; }
 
   function isoDag(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function plusDagen(n) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d; }
@@ -93,7 +95,7 @@
     var lang = DAGEN[d.getDay()] + " " + d.getDate() + " " + MAAND_KORT[d.getMonth()];
     return iso === vandaag ? "Vandaag · " + lang : iso === morgen ? "Morgen · " + lang : lang.charAt(0).toUpperCase() + lang.slice(1);
   }
-  function actief(a) { return !a.geannuleerd; }
+  function actief(a) { return !a.geannuleerd && !isBlok(a); }
   function totaal(lijst) { return lijst.reduce(function (s, a) { return s + (Number(a.prijs) || 0); }, 0); }
   function opDag(iso) { return afspraken.filter(function (a) { return a.start_tijd.slice(0, 10) === iso; }); }
   function aantalTekst(n) { return n === 1 ? "1 afspraak" : n + " afspraken"; }
@@ -107,8 +109,8 @@
     ]).then(function (r) {
       if (r[0].error) { lijst.innerHTML = '<p class="leeg">Kon afspraken niet laden.</p>'; return; }
       afspraken = r[0].data || [];
-      openUren = {};
-      (r[1].data || []).forEach(function (u) { openUren[u.dag] = !!(u.open && u.sluit); });
+      openUren = {}; openTijden = {};
+      (r[1].data || []).forEach(function (u) { openUren[u.dag] = !!(u.open && u.sluit); openTijden[u.dag] = u; });
       if (!gekozenDag) gekozenDag = isoDag(plusDagen(0));
       renderAfspraken();
     });
@@ -178,6 +180,15 @@
       var klas = a.geannuleerd ? " geannuleerd" : bezig ? " bezig" : voorbij ? " voorbij" : "";
       var duur = Math.round((new Date(a.eind_tijd) - new Date(a.start_tijd)) / 60000);
       var tel = esc(a.telefoon);
+      if (isBlok(a)) {
+        return kop + '<div class="afspraak blok' + (a.geannuleerd ? " geannuleerd" : voorbij ? " voorbij" : "") + '">' +
+          '<div class="uur">' + hhmm(a.start_tijd.slice(11)) + "<small>tot " + hhmm(a.eind_tijd.slice(11)) + "</small></div>" +
+          '<div><div class="wie">⛔ Geblokkeerd</div>' +
+          '<div class="wat">' + esc(a.naam) + ' <span class="label">' + duur + " min</span>" +
+            (a.geannuleerd ? ' <span class="label weg">opgeheven</span>' : bezig ? ' <span class="label weg">nu gesloten</span>' : "") + "</div>" +
+          '<div class="acties">' + (a.geannuleerd ? "" : voorbij ? "" : '<button class="knop grijs" data-vrij="' + a.id + '">Opheffen</button>') + "</div>" +
+          "</div></div>";
+      }
       return kop + '<div class="afspraak' + klas + '">' +
         '<div class="uur">' + hhmm(a.start_tijd.slice(11)) + "<small>tot " + hhmm(a.eind_tijd.slice(11)) + "</small></div>" +
         "<div>" +
@@ -213,13 +224,15 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden && !$("#v-app").hidden) laadAfspraken(); });
 
   $("#afspraken-lijst").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-annuleer],[data-herstel]");
+    var b = e.target.closest("[data-annuleer],[data-herstel],[data-vrij]");
     if (!b) return;
-    var annuleer = !!b.dataset.annuleer;
-    if (annuleer && !confirm("Deze afspraak annuleren? Het tijdstip komt dan weer vrij.")) return;
-    db.from("afspraken").update({ geannuleerd: annuleer }).eq("id", b.dataset.annuleer || b.dataset.herstel).then(function (r) {
+    var vrij = !!b.dataset.vrij;
+    var annuleer = !!b.dataset.annuleer || vrij;
+    if (vrij && !confirm("Blokkering opheffen? Klanten kunnen dan weer boeken in die periode.")) return;
+    if (!vrij && annuleer && !confirm("Deze afspraak annuleren? Het tijdstip komt dan weer vrij.")) return;
+    db.from("afspraken").update({ geannuleerd: annuleer }).eq("id", b.dataset.annuleer || b.dataset.herstel || b.dataset.vrij).then(function (r) {
       if (r.error) return meld(foutTekst(r.error));
-      meld(annuleer ? "Afspraak geannuleerd." : "Afspraak hersteld.", true);
+      meld(vrij ? "Blokkering opgeheven." : annuleer ? "Afspraak geannuleerd." : "Afspraak hersteld.", true);
       laadAfspraken();
     });
   });
@@ -241,6 +254,66 @@
       e.target.reset();
       $("#n-datum").value = dag;
       $("#nieuw-details").open = false;
+      gekozenDag = dag;
+      laadAfspraken();
+    });
+  });
+
+  /* ---------- Tijd blokkeren (snel sluiten) ---------- */
+  function hm(d) { return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  function nuAfgerond() { var d = new Date(); d.setSeconds(0, 0); d.setMinutes(Math.floor(d.getMinutes() / 5) * 5); return d; }
+  function blokDefaults() {
+    var dag = gekozenDag && gekozenDag !== "alles" ? gekozenDag : isoDag(plusDagen(0));
+    if (!$("#b-datum").value) $("#b-datum").value = dag;
+  }
+  $("#blok-details").addEventListener("toggle", function () { if (this.open) { $("#nieuw-details").open = false; blokDefaults(); } });
+  $("#nieuw-details").addEventListener("toggle", function () { if (this.open) $("#blok-details").open = false; });
+
+  $("#blok-form").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-snel]"); if (!b) return;
+    var soort = b.dataset.snel, van = nuAfgerond(), vandaag = isoDag(plusDagen(0));
+    var u = openTijden[van.getDay()] || {};
+    if (soort === "dag") {
+      var dag = $("#b-datum").value || vandaag;
+      var ud = openTijden[new Date(dag + "T00:00:00").getDay()] || {};
+      $("#b-van").value = hhmm(ud.open) || "09:00";
+      $("#b-tot").value = hhmm(ud.sluit) || "19:00";
+      return;
+    }
+    $("#b-datum").value = vandaag;
+    var tot;
+    if (soort === "rest") {
+      tot = hhmm(u.sluit) || "23:55";
+    } else {
+      var t = new Date(van.getTime() + Number(soort) * 60000);
+      tot = t.getDate() !== van.getDate() ? "23:55" : hm(t);
+    }
+    $("#b-van").value = hm(van);
+    $("#b-tot").value = tot;
+  });
+
+  $("#blok-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var dag = $("#b-datum").value, van = $("#b-van").value, tot = $("#b-tot").value;
+    if (tot <= van) return meld("Het einduur moet na het beginuur liggen.");
+    var start = dag + "T" + van, eind = dag + "T" + tot;
+    // Staan er al klanten in die periode? Dan eerst melden (de database laat geen overlap toe).
+    var botsing = afspraken.filter(function (a) {
+      return !a.geannuleerd && a.start_tijd.slice(0, 16) < eind && a.eind_tijd.slice(0, 16) > start;
+    });
+    if (botsing.length) {
+      return meld("In die periode staan al afspraken: " + botsing.map(function (a) {
+        return hhmm(a.start_tijd.slice(11)) + " " + (isBlok(a) ? "(blokkering)" : a.naam);
+      }).join(", ") + ". Annuleer of verplaats die eerst, of kies een andere periode.");
+    }
+    db.from("afspraken").insert({
+      dienst_id: null, dienst_naam: BLOK, prijs: null, start_tijd: start, eind_tijd: eind,
+      naam: $("#b-reden").value.trim() || "Gesloten", telefoon: "geblokkeerd"
+    }).then(function (r) {
+      if (r.error) return meld(foutTekst(r.error));
+      meld("Geblokkeerd van " + van + " tot " + tot + ". Klanten kunnen dan niet boeken.", true);
+      e.target.reset();
+      $("#blok-details").open = false;
       gekozenDag = dag;
       laadAfspraken();
     });
