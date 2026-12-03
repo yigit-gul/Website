@@ -275,6 +275,21 @@ section { padding: 72px 0; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { padding-bottom: 16px; color: var(--grijs); }
 
+/* ---------- Boeken via Acuity ---------- */
+.acuity-dialog {
+  width: min(760px, 100% - 24px); height: min(860px, 100dvh - 24px); max-height: none; padding: 0;
+  border: 0; border-radius: 16px; overflow: hidden; background: #fff; color: var(--tekst);
+  box-shadow: 0 30px 80px rgba(0,0,0,.4);
+}
+.acuity-dialog[open] { display: flex; flex-direction: column; }
+.acuity-dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(3px); }
+.acuity-kop { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--rand); }
+.acuity-kop .sluit { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--rand); cursor: pointer; font-size: 1rem; color: inherit; }
+.acuity-dialog iframe { flex: 1; width: 100%; border: 0; display: block; }
+@media (max-width: 600px) {
+  .acuity-dialog { width: 100%; height: 100dvh; max-width: 100%; border-radius: 0; margin: 0; }
+}
+
 /* ---------- Boekvenster ---------- */
 .boek-dialog {
   width: min(520px, 100% - 24px); max-height: min(720px, 100dvh - 24px); padding: 28px 24px 24px;

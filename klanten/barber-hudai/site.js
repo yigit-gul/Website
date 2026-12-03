@@ -30,6 +30,25 @@
   if (cfg.whatsapp) $$("a[data-whatsapp]").forEach(function (a) { a.href = "https://wa.me/" + cfg.whatsapp; });
   if (cfg.googleReviews) $$("a[data-google-reviews]").forEach(function (a) { a.href = cfg.googleReviews; a.hidden = false; });
 
+  /* ---------- Online boeken via Acuity ---------- */
+  var acuity = cfg.acuityUrl || "";
+  if (acuity) (function () {
+    var dlgA = $("#acuity-dialog"), frame = $("iframe", dlgA), geladen = false;
+    function zetLinks() { $$("[data-boek]").forEach(function (a) { a.href = acuity; a.target = "_blank"; a.rel = "noopener"; }); }
+    zetLinks();
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-boek]");
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (!dlgA || !dlgA.showModal) return; // oude browser: gewoon de link in een nieuw tabblad
+      e.preventDefault();
+      if (!geladen) { frame.src = acuity + (acuity.indexOf("?") < 0 ? "?" : "&") + "ref=embedded_csp"; geladen = true; }
+      dlgA.showModal();
+    });
+    $$("[data-sluit]", dlgA).forEach(function (b) { b.addEventListener("click", function () { dlgA.close(); }); });
+    dlgA.addEventListener("click", function (e) { if (e.target === dlgA) dlgA.close(); });
+    window.__acuityLinks = zetLinks; // na het opnieuw tekenen van de dienstenlijst
+  })();
+
   /* ---------- Openingsstatus + vandaag markeren ---------- */
   function updateStatus() {
     var nu = new Date(), dag = nu.getDay(), min = nu.getHours() * 60 + nu.getMinutes();
@@ -189,7 +208,7 @@
   /* ---------- Supabase: live gegevens ---------- */
   if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
     // Geen online boeken: boekknoppen bellen gewoon
-    $$("[data-boek]").forEach(function (a) { if (cfg.telefoon) a.href = "tel:" + cfg.telefoon; });
+    belKnoppen();
     return;
   }
 
@@ -201,6 +220,7 @@
 
   // Terugval: boekknoppen bellen gewoon als online boeken niet beschikbaar is
   function belKnoppen() {
+    if (acuity) { window.__acuityLinks(); return; }
     $$("[data-boek]").forEach(function (a) { if (cfg.telefoon) a.href = "tel:" + cfg.telefoon; });
   }
 
@@ -256,6 +276,7 @@
   var keuze = { dienst: null, datum: null, tijd: null };
 
   function koppelBoekknoppen() {
+    if (acuity) { window.__acuityLinks(); return; }
     if (data.instellingen && data.instellingen.boeken_aan === false) { belKnoppen(); return; }
     document.addEventListener("click", function (e) {
       var a = e.target.closest("[data-boek]");

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -92,11 +92,11 @@
       <!-- Met Supabase worden deze automatisch vervangen door wat Hudai in /beheer invult -->
       <div class="diensten" id="diensten-lijst" data-anim>
         <div class="dienst"><h3>Herensnit</h3><span class="prijs">€20</span><span class="duur">30 min</span><a class="boek" href="#contact" data-boek="1">Boek →</a></div>
-        <div class="dienst"><h3>Baard trimmen</h3><span class="prijs">€12</span><span class="duur">15 min</span><a class="boek" href="#contact" data-boek="2">Boek →</a></div>
-        <div class="dienst"><h3>Herensnit + baard trimmen</h3><span class="prijs">€30</span><span class="duur">45 min</span><a class="boek" href="#contact" data-boek="3">Boek →</a></div>
-        <div class="dienst"><h3>Herensnit + baard trimmen + hot towel</h3><span class="prijs">€35</span><span class="duur">60 min</span><a class="boek" href="#contact" data-boek="4">Boek →</a></div>
+        <div class="dienst"><h3>Baardsnit</h3><span class="prijs">€15</span><span class="duur">15 min</span><a class="boek" href="#contact" data-boek="2">Boek →</a></div>
+        <div class="dienst"><h3>Herensnit + baardsnit</h3><span class="prijs">€30</span><span class="duur">45 min</span><a class="boek" href="#contact" data-boek="3">Boek →</a></div>
+        <div class="dienst"><h3>Herensnit + baardsnit + hot towel</h3><span class="prijs">€35</span><span class="duur">50 min</span><a class="boek" href="#contact" data-boek="4">Boek →</a></div>
         <div class="dienst"><h3>Wenkbrauwen waxen</h3><span class="prijs">€5</span><span class="duur">10 min</span><a class="boek" href="#contact" data-boek="5">Boek →</a></div>
-        <div class="dienst"><h3>Kindersnit</h3><span class="prijs">€15</span><span class="duur">25 min</span><a class="boek" href="#contact" data-boek="6">Boek →</a></div>
+        <div class="dienst"><h3>Kindersnit</h3><span class="prijs">€20</span><span class="duur">30 min</span><a class="boek" href="#contact" data-boek="6">Boek →</a></div>
       </div>
     </div>
   </section>
@@ -284,7 +284,13 @@
   <!-- Fotoviewer -->
   <dialog id="viewer" class="viewer" aria-label="Foto"><img alt=""></dialog>
 
-  <!-- Online boeken (werkt zodra Supabase in config.js staat) -->
+  <!-- Online boeken via Acuity (acuityUrl in config.js) -->
+  <dialog id="acuity-dialog" class="acuity-dialog" aria-label="Afspraak boeken">
+    <div class="acuity-kop"><strong>Afspraak boeken</strong><button type="button" class="sluit" data-sluit aria-label="Sluiten">✕</button></div>
+    <iframe title="Afspraak boeken bij HB Barber" loading="lazy" allow="payment"></iframe>
+  </dialog>
+
+  <!-- Eigen boekingssysteem (alleen als acuityUrl leeg is en Supabase in config.js staat) -->
   <dialog id="boek-dialog" class="boek-dialog" aria-label="Afspraak boeken">
     <button type="button" class="sluit" data-sluit aria-label="Sluiten">✕</button>
     <p class="boek-fout" role="alert" hidden></p>
@@ -324,7 +330,7 @@
     </div>
   </dialog>
 
-  <script src="config.js?v=9"></script>
-  <script src="site.js?v=9"></script>
+  <script src="config.js?v=10"></script>
+  <script src="site.js?v=10"></script>
 </body>
 </html>
