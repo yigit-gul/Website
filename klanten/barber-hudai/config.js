@@ -10,7 +10,7 @@ window.SITE_CONFIG = {
   telefoon: "+32487763552",
   whatsapp: "32487763552",
   // Exacte link naar zijn Google-bedrijfsprofiel (bv. via "Delen" in Google Maps). Leeg = geen Google-knop.
-  googleReviews: "",
+  googleReviews: "https://g.page/r/CcGWF8ir1OXPECE/review",
   // Video bovenaan: laat leeg zolang er geen video is (dan bewegen de foto's).
   // Bestanden maken met: tools/maak-hero-video.sh <video-van-hudai.mp4> klanten/barber-hudai/video
   heroVideo: {
