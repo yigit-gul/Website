@@ -60,14 +60,52 @@
   var diensten = [];
 
   /* ---------- Inloggen ---------- */
+  var herstel = false; // via de link "wachtwoord vergeten" binnengekomen
+  db.auth.onAuthStateChange(function (ev) { if (ev === "PASSWORD_RECOVERY") herstel = true; });
   db.auth.getSession().then(function (r) { r.data.session ? naLogin() : toon("v-login"); });
 
   $("#v-login").addEventListener("submit", function (e) {
     e.preventDefault();
-    var f = $("#login-fout"); f.hidden = true;
+    var f = $("#login-fout"); f.hidden = true; f.className = "melding-fout";
     db.auth.signInWithPassword({ email: $("#l-email").value.trim(), password: $("#l-ww").value }).then(function (r) {
       if (r.error) { f.textContent = "Inloggen mislukt: controleer e-mail en wachtwoord."; f.hidden = false; return; }
       naLogin();
+    });
+  });
+
+  /* ---------- Wachtwoord ---------- */
+  $("#ww-vergeten").addEventListener("click", function () {
+    var f = $("#login-fout"), mail = $("#l-email").value.trim();
+    if (!mail) { f.className = "melding-fout"; f.textContent = "Vul eerst je e-mailadres in en klik dan opnieuw op 'Wachtwoord vergeten?'."; f.hidden = false; return; }
+    db.auth.resetPasswordForEmail(mail, { redirectTo: location.origin + location.pathname }).then(function (r) {
+      f.className = r.error ? "melding-fout" : "melding-ok";
+      f.textContent = r.error ? "Versturen mislukt: " + foutTekst(r.error) : "Als dit adres een account heeft, krijg je zo een e-mail met een link om een nieuw wachtwoord in te stellen.";
+      f.hidden = false;
+    });
+  });
+  function wwOpen(titel) {
+    $("#ww-titel").textContent = titel || "Wachtwoord wijzigen";
+    $("#ww-fout").hidden = true; $("#ww-1").value = ""; $("#ww-2").value = "";
+    $("#ww-paneel").hidden = false; $("#ww-1").focus();
+  }
+  $("#ww-knop").addEventListener("click", function () { $("#ww-paneel").hidden ? wwOpen() : ($("#ww-paneel").hidden = true); });
+  $("#ww-annuleer").addEventListener("click", function () { $("#ww-paneel").hidden = true; });
+  $("#ww-paneel").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = $("#ww-fout"), a = $("#ww-1").value, b = $("#ww-2").value;
+    f.hidden = true;
+    if (a.length < 8) { f.textContent = "Kies een wachtwoord van minstens 8 tekens."; f.hidden = false; return; }
+    if (a !== b) { f.textContent = "De twee wachtwoorden zijn niet gelijk."; f.hidden = false; return; }
+    db.auth.updateUser({ password: a }).then(function (r) {
+      if (r.error) {
+        var m = r.error.message || "";
+        f.textContent = /different from the old|same/i.test(m) ? "Dit is al je huidige wachtwoord. Kies een ander." :
+          /weak|short|characters/i.test(m) ? "Dit wachtwoord is te zwak. Kies een langer wachtwoord." : "Opslaan mislukt: " + m;
+        f.hidden = false; return;
+      }
+      $("#ww-paneel").hidden = true;
+      herstel = false;
+      meld("Je nieuwe wachtwoord is opgeslagen.", true);
     });
   });
 
@@ -78,10 +116,11 @@
       if (!r.data) {
         db.auth.signOut();
         toon("v-login");
-        var f = $("#login-fout"); f.textContent = "Dit account heeft geen toegang tot het beheer."; f.hidden = false;
+        var f = $("#login-fout"); f.className = "melding-fout"; f.textContent = "Dit account heeft geen toegang tot het beheer."; f.hidden = false;
         return;
       }
       toon("v-app");
+      if (herstel) { wwOpen("Kies een nieuw wachtwoord"); if (location.hash) history.replaceState(null, "", location.pathname); }
       $("#n-datum").value = isoDag(plusDagen(0));
       laadDiensten().then(laadAfspraken);
     });

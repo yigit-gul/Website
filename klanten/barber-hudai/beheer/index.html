@@ -139,16 +139,25 @@
       <label class="veld">E-mail<input id="l-email" type="email" required autocomplete="username"></label>
       <label class="veld">Wachtwoord<input id="l-ww" type="password" required autocomplete="current-password"></label>
       <button class="knop" type="submit">Inloggen</button>
+      <button id="ww-vergeten" class="linkknop" type="button">Wachtwoord vergeten?</button>
     </form>
 
     <!-- Paneel -->
     <div id="v-app" hidden>
       <div class="top">
         <a class="logo" href="../" target="_blank"><img src="../logo-rond.png" alt=""><span>BarberHB<small>Beheer</small></span></a>
-        <button id="uitloggen" class="linkknop" type="button">Uitloggen</button>
+        <div style="display:flex;gap:4px 14px;flex-wrap:wrap;justify-content:flex-end"><button id="ww-knop" class="linkknop" type="button">Wachtwoord wijzigen</button><button id="uitloggen" class="linkknop" type="button">Uitloggen</button></div>
       </div>
 
       <div id="melding-app" hidden></div>
+
+      <form id="ww-paneel" class="paneel rij" hidden style="margin-bottom:20px">
+        <h2 id="ww-titel">Wachtwoord wijzigen</h2>
+        <div id="ww-fout" class="melding-fout" hidden></div>
+        <label class="veld">Nieuw wachtwoord <small style="font-weight:400;color:var(--grijs)">(minstens 8 tekens)</small><input id="ww-1" type="password" minlength="8" required autocomplete="new-password"></label>
+        <label class="veld">Herhaal nieuw wachtwoord<input id="ww-2" type="password" minlength="8" required autocomplete="new-password"></label>
+        <div class="acties"><button type="button" id="ww-annuleer" class="linkknop">Annuleren</button> <button type="submit" class="knop">Wachtwoord opslaan</button></div>
+      </form>
 
       <div class="tabs" role="tablist">
         <button type="button" data-tab="afspraken" class="actief">Afspraken</button>
@@ -264,7 +273,7 @@
 
   <script src="../config.js?v=10"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="beheer.js?v=11"></script>
+  <script src="beheer.js?v=12"></script>
   <!-- TESTSITE --><div style="position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:9999;white-space:nowrap;background:#f59e0b;color:#111;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:6px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none">TESTSITE · niet de echte site</div><!-- /TESTSITE -->
 </body>
 </html>
