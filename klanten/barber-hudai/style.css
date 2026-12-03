@@ -171,6 +171,24 @@ section { padding: 72px 0; }
   display: grid; place-items: center; color: #8a8a87; font-size: .85rem;
 }
 
+/* Galerij als doorlopende band */
+#werk { overflow-x: clip; }
+.galerij.loop { display: block; width: 100vw; margin-left: calc(50% - 50vw); }
+.galerij.loop .rij { overflow: hidden; }
+.galerij.loop + .midden { margin-top: 32px; }
+.galerij.loop .spoor { display: flex; width: max-content; animation: band-links 55s linear infinite; }
+.galerij.loop .rij:hover .spoor { animation-play-state: paused; }
+.galerij.loop .foto { flex: none; width: 280px; margin-right: 14px; }
+@keyframes band-links { from { transform: translateX(0); } to { transform: translateX(-25%); } }
+@media (max-width: 640px) {
+  .galerij.loop .foto { width: 210px; margin-right: 10px; }
+  .galerij.loop .spoor { animation-duration: 40s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .galerij.loop .spoor { animation: none; }
+  .galerij.loop .rij { overflow-x: auto; }
+}
+
 /* Team */
 .team { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .lid { width: min(300px, 100%); text-align: center; background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--radius); padding: 28px 22px; }

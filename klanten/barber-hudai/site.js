@@ -82,6 +82,30 @@
     $$("[data-anim]").forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- Galerij: doorlopende fotorij ---------- */
+  (function () {
+    var g = $(".galerij");
+    if (!g) return;
+    var fotos = $$(".foto", g);
+    if (fotos.length < 3) return;
+    var KOPIEEN = 4; // genoeg om ook brede schermen te vullen; de animatie schuift precies 1 kopie op
+    function rij(lijst, richting) {
+      var r = document.createElement("div"), s = document.createElement("div");
+      r.className = "rij " + richting;
+      s.className = "spoor";
+      for (var k = 0; k < KOPIEEN; k++) lijst.forEach(function (f) {
+        var c = f.cloneNode(true);
+        if (k || richting === "rechts") { c.setAttribute("aria-hidden", "true"); c.setAttribute("data-kloon", ""); }
+        s.appendChild(c);
+      });
+      r.appendChild(s);
+      return r;
+    }
+    g.innerHTML = "";
+    g.classList.add("loop");
+    g.appendChild(rij(fotos, "links"));
+  })();
+
   /* ---------- Fotoviewer ---------- */
   var viewer = $("#viewer");
   $$(".galerij .foto").forEach(function (f) {
@@ -98,6 +122,7 @@
     f.addEventListener("keydown", function (e) { if (e.key === "Enter") open(); });
   });
   if (viewer) viewer.addEventListener("click", function () { viewer.close(); });
+  $$(".galerij [data-kloon]").forEach(function (f) { f.setAttribute("tabindex", "-1"); });
 
   /* ---------- Navigatie: zwart bij scrollen, gsm-menu, actieve link ---------- */
   (function () {
