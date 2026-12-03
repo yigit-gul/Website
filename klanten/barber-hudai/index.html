@@ -31,8 +31,9 @@
     "priceRange": "€",
     "sameAs": ["https://www.instagram.com/barberhudai/"],
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "09:30", "closes": "19:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00" }
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "10:00", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "10:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "17:00" }
     ]
   }
   </script>
@@ -166,11 +167,12 @@
       <div class="uren-kaart" data-anim>
         <!-- Met Supabase automatisch uit /beheer. Zonder: hier aanpassen. data-dag: 1=ma … 6=za, 0=zo -->
         <table class="uren"><tbody id="uren-tabel">
-          <tr data-dag="2" data-uren="09:30-19:00"><td>dinsdag</td><td>09:30 — 19:00</td></tr>
-          <tr data-dag="3" data-uren="09:30-19:00"><td>woensdag</td><td>09:30 — 19:00</td></tr>
-          <tr data-dag="4" data-uren="09:30-19:00"><td>donderdag</td><td>09:30 — 19:00</td></tr>
-          <tr data-dag="5" data-uren="09:30-19:00"><td>vrijdag</td><td>09:30 — 19:00</td></tr>
-          <tr data-dag="6" data-uren="09:00-17:00"><td>zaterdag</td><td>09:00 — 17:00</td></tr>
+          <tr data-dag="2" data-uren="10:00-19:00"><td>dinsdag</td><td>10:00 — 19:00</td></tr>
+          <tr data-dag="3" data-uren="10:00-19:00"><td>woensdag</td><td>10:00 — 19:00</td></tr>
+          <tr data-dag="4" data-uren="10:00-19:00"><td>donderdag</td><td>10:00 — 19:00</td></tr>
+          <tr data-dag="5" data-uren="10:00-20:00"><td>vrijdag</td><td>10:00 — 20:00</td></tr>
+          <tr data-dag="6" data-uren="10:00-20:00"><td>zaterdag</td><td>10:00 — 20:00</td></tr>
+          <tr data-dag="0" data-uren="12:00-17:00"><td>zondag</td><td>12:00 — 17:00</td></tr>
         </tbody></table>
       </div>
     </div>
