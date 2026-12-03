@@ -105,3 +105,11 @@ Voer eenmalig `supabase/barber-hudai-blokkeren.sql` uit, anders komt er bij elke
   ```
   Dat maakt automatisch liggend en staand, zonder geluid en licht om te laden.
 - **Geen video bij:** gsm's met "minder beweging" aan. Daar toont de site een stilstaande foto. De pauzeknop linksonder is er voor toegankelijkheid.
+
+## Testsite en live site
+- Deze map is de **testsite**: https://yigit-gul.github.io/Website/klanten/barber-hudai/ (oranje label "TESTSITE", verborgen voor Google).
+- De **live site** is barberhb.be, in de repo `yigit-gul/BarberHB`.
+- Werkwijze: eerst hier aanpassen en bekijken, pas na akkoord live zetten met
+  `python3 tools/zet-live.py <pad-naar-BarberHB-repo>` en daarna in die repo committen en pushen.
+- Alles tussen `<!-- TESTSITE -->` en `<!-- /TESTSITE -->` wordt bij het live zetten weggelaten.
+- Let op: test en live gebruiken dezelfde Supabase-database (diensten, uren, melding, contactberichten).
