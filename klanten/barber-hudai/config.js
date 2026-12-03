@@ -5,6 +5,8 @@
 window.SITE_CONFIG = {
   supabaseUrl: "https://qgzkuwhovoeajwropkkt.supabase.co",
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnemt1d2hvdm9lYWp3cm9wa2t0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMzk0ODIsImV4cCI6MjExMTgxNTQ4Mn0.4G-5M8vD11pmOorYfAsviSjIO1isVA8Tb7RNyhkkd5U",
+  // Online boeken aan/uit. false = alle boekknoppen worden "Bel"-knoppen (bv. tijdens renovatie of vakantie).
+  boekenAan: false,
   // Online boeken via Acuity (app van Hudai). Leeg = eigen boekingssysteem (Supabase) gebruiken.
   acuityUrl: "https://app.acuityscheduling.com/schedule.php?owner=40999514",
   telefoon: "+32487763552",

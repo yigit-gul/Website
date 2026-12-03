@@ -37,7 +37,9 @@
   if (cfg.googleReviews) $$("a[data-google-reviews]").forEach(function (a) { a.href = cfg.googleReviews; a.hidden = false; });
 
   /* ---------- Online boeken via Acuity ---------- */
-  var acuity = cfg.acuityUrl || "";
+  // boekenAan: false in config.js → geen online boeken, alle boekknoppen worden belknoppen
+  var boekenUit = cfg.boekenAan === false;
+  var acuity = boekenUit ? "" : (cfg.acuityUrl || "");
   if (acuity) (function () {
     var dlgA = $("#acuity-dialog"), frame = $("iframe", dlgA), geladen = false;
     function zetLinks() { $$("[data-boek]").forEach(function (a) { a.href = acuity; a.target = "_blank"; a.rel = "noopener"; }); }
@@ -252,8 +254,15 @@
   // Terugval: boekknoppen bellen gewoon als online boeken niet beschikbaar is
   function belKnoppen() {
     if (acuity) { window.__acuityLinks(); return; }
-    $$("[data-boek]").forEach(function (a) { if (cfg.telefoon) a.href = "tel:" + cfg.telefoon; });
+    $$("[data-boek]").forEach(function (a) {
+      if (cfg.telefoon) a.href = "tel:" + cfg.telefoon;
+      if (boekenUit) {
+        a.removeAttribute("target");
+        a.textContent = a.classList.contains("boek") ? "Bel →" : a.classList.contains("nav-boek") ? "Bel ons" : "Bel voor een afspraak";
+      }
+    });
   }
+  if (boekenUit) belKnoppen();
 
   function start() {
     db = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
@@ -308,6 +317,7 @@
 
   function koppelBoekknoppen() {
     if (acuity) { window.__acuityLinks(); return; }
+    if (boekenUit) { belKnoppen(); return; }
     if (data.instellingen && data.instellingen.boeken_aan === false) { belKnoppen(); return; }
     document.addEventListener("click", function (e) {
       var a = e.target.closest("[data-boek]");
