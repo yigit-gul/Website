@@ -1,4 +1,4 @@
-/* Barber Hudai: openingsstatus, animaties, fotoviewer, live gegevens en online boeken */
+/* BarberHB: openingsstatus, animaties, fotoviewer, live gegevens en online boeken */
 (function () {
   "use strict";
 

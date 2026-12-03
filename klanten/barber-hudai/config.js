@@ -1,4 +1,4 @@
-// Instellingen voor Barber Hudai.
+// Instellingen voor BarberHB.
 // Laat supabaseUrl/supabaseAnonKey leeg → de site werkt gewoon, maar zonder online boeken
 // (dan tonen de "Boek"-knoppen het telefoonnummer).
 // De "anon key" is bedoeld om publiek te staan; de beveiliging zit in de database (RLS).

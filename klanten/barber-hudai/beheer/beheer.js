@@ -1,4 +1,4 @@
-/* Beheerpaneel Barber Hudai */
+/* Beheerpaneel BarberHB */
 (function () {
   "use strict";
   var cfg = window.SITE_CONFIG || {};
