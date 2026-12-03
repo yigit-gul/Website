@@ -2,6 +2,12 @@
 (function () {
   "use strict";
 
+  /* Na herladen altijd bovenaan beginnen (ook als er nog een #sectie in het adres staat) */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  window.addEventListener("load", function () { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); });
+
   var cfg = window.SITE_CONFIG || {};
   var DAGEN = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
   var MAANDEN = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
