@@ -14,7 +14,7 @@
     .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
     .top .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 700; line-height: 1.2; }
     .top .logo img { width: 38px; height: 38px; border-radius: 50%; }
-    section.tab { padding: 0; }
+    section.tab:not(.paneel) { padding: 0; }
     .top small { color: var(--grijs); display: block; font-weight: 500; }
     .linkknop { border: 0; background: none; color: var(--grijs); cursor: pointer; font: inherit; font-size: .9rem; text-decoration: underline; }
     .paneel { background: var(--kaart); border: 1px solid var(--rand); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
@@ -261,8 +261,8 @@
     </div>
   </div>
 
-  <script src="../config.js?v=9"></script>
+  <script src="../config.js?v=10"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="beheer.js?v=10"></script>
+  <script src="beheer.js?v=11"></script>
 </body>
 </html>

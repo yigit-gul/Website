@@ -16,6 +16,29 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") +
       "T" + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
   }
+  /* ---------- Boekingen via Acuity: afspraken-tab en boekingsinstellingen verbergen ---------- */
+  var ACUITY = !!cfg.acuityUrl;
+  if (ACUITY) (function () {
+    var weg = function (el) { if (el) el.style.display = "none"; };
+    weg($('.tabs button[data-tab="afspraken"]'));
+    weg($('section.tab[data-tab="afspraken"]'));
+    $('.tabs button[data-tab="afspraken"]').classList.remove("actief");
+    $('.tabs button[data-tab="diensten"]').classList.add("actief");
+    $('section.tab[data-tab="diensten"]').hidden = false;
+    $('.tabs button[data-tab="instellingen"]').textContent = "Melding & e-mail";
+    $('section.tab[data-tab="instellingen"] h2').textContent = "Melding op de website";
+    weg($("#i-van").closest(".twee"));
+    weg($("#i-boeken").closest(".schakel"));
+    weg($("#i-stap").closest(".twee"));
+    var p = document.createElement("p");
+    p.style.cssText = "font-size:.85rem;margin:0";
+    p.innerHTML = 'Afspraken, vakantie en gesloten dagen beheer je in de <b>Acuity-app</b>. Hou de diensten, prijzen en openingsuren hier gelijk aan Acuity: die staan op de website.';
+    $("#i-melding").closest(".veld").after(p);
+    $("#mail-paneel h2").textContent = "E-mail bij nieuw contactbericht";
+    weg($("#m-klant").closest(".schakel"));
+    weg($("#m-klant").closest(".rij").querySelector("p"));
+  })();
+
   function toon(id) { ["v-config", "v-login", "v-app"].forEach(function (v) { $("#" + v).hidden = v !== id; }); }
 
   var melding = $("#melding-app"), meldingTimer;
@@ -101,6 +124,7 @@
   function aantalTekst(n) { return n === 1 ? "1 afspraak" : n + " afspraken"; }
 
   function laadAfspraken() {
+    if (ACUITY) return Promise.resolve();
     var lijst = $("#afspraken-lijst");
     var van = isoDag(plusDagen(0)) + "T00:00";
     return Promise.all([
