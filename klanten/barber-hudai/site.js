@@ -298,7 +298,7 @@
     var volgorde = [1, 2, 3, 4, 5, 6, 0];
     tabel.innerHTML = volgorde.map(function (dag) {
       var u = data.uren.find(function (x) { return x.dag === dag; });
-      if (!u || !u.open) return "";
+      if (!u || !u.open) return '<tr data-dag="' + dag + '" data-uren=""><td>' + DAGEN[dag] + "</td><td>gesloten</td></tr>";
       return '<tr data-dag="' + dag + '" data-uren="' + hhmm(u.open) + "-" + hhmm(u.sluit) + '"><td>' + DAGEN[dag] +
         "</td><td>" + hhmm(u.open) + " — " + hhmm(u.sluit) + "</td></tr>";
     }).join("");
