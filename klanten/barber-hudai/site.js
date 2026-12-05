@@ -286,9 +286,10 @@
   function renderDiensten() {
     var lijst = $("#diensten-lijst");
     if (!lijst || !data.diensten.length) return;
+    var oms = cfg.omschrijvingen || {};
     lijst.innerHTML = data.diensten.map(function (d) {
       return '<div class="dienst"><h3>' + esc(d.naam) + '</h3><span class="prijs">' + euro(d.prijs) +
-        '</span><span class="duur">' + d.duur_min + ' min</span><a class="boek" href="#" data-boek="' + d.id + '">Boek →</a></div>';
+        '</span>' + (oms[d.naam] ? '<p class="omschr">' + esc(oms[d.naam]) + '</p>' : '') + '<span class="duur">' + d.duur_min + ' min</span><a class="boek" href="#" data-boek="' + d.id + '">Boek →</a></div>';
     }).join("");
   }
 
