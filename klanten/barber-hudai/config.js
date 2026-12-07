@@ -11,10 +11,11 @@ window.SITE_CONFIG = {
   acuityUrl: "https://app.acuityscheduling.com/schedule.php?owner=40999514",
   // Korte omschrijving onder elke dienst op de site. De naam moet precies gelijk zijn aan de dienst in /beheer.
   omschrijvingen: {
-    "Herensnit": "Knippen en stylen van je haar, helemaal zoals jij het wilt.",
+    "Herensnit": "Knippen en stylen van je haar, helemaal zoals jij het wilt (baardsnit en sik niet inbegrepen).",
     "Baardsnit": "Baard trimmen en aflijnen met scheermes, of gladscheren met scheermes.",
     "Herensnit + baardsnit": "Haar knippen en baard trimmen, contouren aflijnen met scheermes.",
     "Herensnit + baardsnit + hot towel": "Haar knippen en baard trimmen, aflijnen met scheermes en afgewerkt met een warme handdoek.",
+    "Herensnit + sik/snor trimmen": "Je sik of snor netjes getrimd en afgelijnd met scheermes, als extra bij je herensnit.",
     "Wenkbrauwen waxen": "Wenkbrauwen netjes in vorm gebracht met wax.",
     "Kindersnit": "Een frisse coupe voor de kleine mannen."
   },
