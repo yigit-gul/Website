@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
     "Baardsnit": "Baard trimmen en aflijnen met scheermes, of gladscheren met scheermes.",
     "Herensnit + baardsnit": "Haar knippen en baard trimmen, contouren aflijnen met scheermes.",
     "Herensnit + baardsnit + hot towel": "Haar knippen en baard trimmen, aflijnen met scheermes en afgewerkt met een warme handdoek.",
-    "Herensnit + sik/snor trimmen": "Je sik of snor netjes getrimd en afgelijnd met scheermes, als extra bij je herensnit.",
+    "Herensnit + sik/snor trimmen": "Haar knippen en je sik of snor netjes trimmen en aflijnen met scheermes.",
     "Wenkbrauwen waxen": "Wenkbrauwen netjes in vorm gebracht met wax.",
     "Kindersnit": "Een frisse coupe voor de kleine mannen."
   },
