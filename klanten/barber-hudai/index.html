@@ -215,30 +215,13 @@
   <section id="contact">
     <div class="container">
       <div class="titel" data-anim>
-        <h2>Even bellen of mailen?</h2>
+        <h2>Even bellen of een berichtje sturen?</h2>
         <p>We staan graag voor je klaar</p>
       </div>
       <div class="snel-contact" data-anim>
         <a href="tel:+32487763552" class="knop" data-tel>📞 Bellen</a>
         <a href="https://wa.me/32487763552" class="knop" data-whatsapp>💬 WhatsApp</a>
       </div>
-      <!-- Berichten gaan via Supabase naar de mail van de zaak (supabase/barber-hudai-berichten.sql).
-           Werkt dat niet, dan opent WhatsApp met het bericht al ingevuld. -->
-      <form class="formulier" id="contact-form" data-anim novalidate>
-        <div><label for="naam">Je naam *</label><input id="naam" name="naam" placeholder="Je naam" autocomplete="name" required></div>
-        <div><label for="onderwerp">Onderwerp</label>
-          <select id="onderwerp" name="onderwerp">
-            <option>Algemene vraag</option><option>Boekingsvraag</option><option>Feedback</option><option>Overig</option>
-          </select>
-        </div>
-        <div><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="jij@email.com" autocomplete="email"></div>
-        <div><label for="tel">Telefoon</label><input id="tel" name="telefoon" type="tel" placeholder="+32 4..." autocomplete="tel"></div>
-        <div class="vol"><label for="bericht">Bericht *</label><textarea id="bericht" name="bericht" placeholder="Je bericht..." required></textarea></div>
-        <label class="akkoord vol"><input type="checkbox" required> Ik ga akkoord met het bewaren en gebruiken van mijn gegevens om op dit bericht te antwoorden.</label>
-        <input type="text" name="website" class="honing" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="form-melding vol" role="status" hidden></p>
-        <div class="vol"><button class="knop" type="submit">Bericht versturen</button></div>
-      </form>
     </div>
   </section>
 
@@ -262,6 +245,7 @@
         <h3>Contact</h3>
         <p><a href="https://maps.google.com/?q=Tolhuislaan%20178%2C%209000%20Gent" target="_blank" rel="noopener">Tolhuislaan 178,<br>9000 Gent</a></p>
         <p><a href="tel:+32487763552" data-tel>0487 76 35 52</a></p>
+        <p><a href="mailto:barberhudai@gmail.com">barberhudai@gmail.com</a></p>
         <!-- TikTok later toevoegen als extra .voet-icoon -->
         <div class="voet-iconen">
           <a href="https://www.instagram.com/barberhudai/" class="voet-icoon" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></a>
