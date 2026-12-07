@@ -154,6 +154,8 @@ section { padding: 72px 0; }
 }
 .dienst h3 { font-size: 1rem; font-weight: 600; }
 .dienst .prijs { font-weight: 700; font-size: 1.05rem; }
+.extras { text-align: center; margin: 22px auto 0; max-width: 560px; font-size: .92rem; color: #555; line-height: 1.5; }
+.extras b { color: var(--tekst); font-weight: 600; }
 .dienst .omschr { grid-column: 1 / -1; font-size: .88rem; line-height: 1.45; color: #555; margin: -2px 0 2px; }
 .dienst .duur { font-size: .82rem; color: var(--grijs); }
 .dienst .boek { justify-self: end; font-size: .85rem; font-weight: 600; text-decoration: none; }
