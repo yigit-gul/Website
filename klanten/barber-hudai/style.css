@@ -177,19 +177,27 @@ section { padding: 72px 0; }
 /* Galerij als doorlopende band */
 #werk { overflow-x: clip; }
 .galerij.loop { display: block; width: 100vw; margin-left: calc(50% - 50vw); }
-.galerij.loop .rij { overflow: hidden; }
+.galerij.loop { position: relative; }
+.galerij.loop .rij { overflow-x: auto; scrollbar-width: none; cursor: grab; touch-action: pan-x pan-y; }
+.galerij.loop .rij::-webkit-scrollbar { display: none; }
+.galerij.loop .rij.sleept { cursor: grabbing; user-select: none; }
+.galerij.loop .rij.sleept .foto { pointer-events: none; }
 .galerij.loop + .midden { margin-top: 32px; }
-.galerij.loop .spoor { display: flex; width: max-content; animation: band-links 55s linear infinite; }
-.galerij.loop .rij:hover .spoor { animation-play-state: paused; }
+.galerij.loop .spoor { display: flex; width: max-content; }
 .galerij.loop .foto { flex: none; width: 280px; margin-right: 14px; }
-@keyframes band-links { from { transform: translateX(0); } to { transform: translateX(-25%); } }
+.galerij-pijl {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.92); color: #111; font-size: 28px; line-height: 1; padding-bottom: 3px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.18); display: grid; place-items: center;
+}
+.galerij-pijl:hover { background: #fff; }
+.galerij-pijl.links { left: 16px; }
+.galerij-pijl.rechts { right: 16px; }
 @media (max-width: 640px) {
   .galerij.loop .foto { width: 210px; margin-right: 10px; }
-  .galerij.loop .spoor { animation-duration: 40s; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .galerij.loop .spoor { animation: none; }
-  .galerij.loop .rij { overflow-x: auto; }
+  .galerij-pijl { width: 38px; height: 38px; font-size: 24px; }
+  .galerij-pijl.links { left: 8px; } .galerij-pijl.rechts { right: 8px; }
 }
 
 /* Team */

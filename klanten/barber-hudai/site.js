@@ -111,7 +111,80 @@
     }
     g.innerHTML = "";
     g.classList.add("loop");
-    g.appendChild(rij(fotos, "links"));
+    var r = rij(fotos, "links"), spoor = r.firstChild;
+    g.appendChild(r);
+
+    // Pijltjes
+    function pijl(kant, label, teken) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "galerij-pijl " + kant; b.setAttribute("aria-label", label); b.textContent = teken;
+      g.appendChild(b); return b;
+    }
+    var vorige = pijl("links", "Vorige foto's", "‹"), volgende = pijl("rechts", "Volgende foto's", "›");
+
+    // Automatisch schuiven + zelf scrollen (swipen, slepen, pijltjes, muiswiel)
+    var stil = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var SNELHEID = 32;            // pixels per seconde
+    var WACHT = 2500;             // ms na zelf scrollen voor het weer vanzelf gaat
+    var pos = 0, gezet = 0, laatsteActie = 0, vast = false, hover = false, vorigeTijd = 0, wrapTimer;
+    function breedte() { return spoor.scrollWidth / KOPIEEN; }
+    function zet(x) { pos = x; r.scrollLeft = x; gezet = r.scrollLeft; }
+    function omslaan() { // blijf in het midden van de kopieën, zodat het eindeloos doorgaat
+      var w = breedte(); if (!w) return;
+      var x = r.scrollLeft;
+      if (x >= 2 * w) zet(x - w); else if (x < w * 0.5) zet(x + w);
+    }
+    function actie() { laatsteActie = Date.now(); }
+    function stap(t) {
+      var dt = vorigeTijd ? Math.min(t - vorigeTijd, 100) / 1000 : 0; vorigeTijd = t;
+      if (!stil && !vast && !hover && Date.now() - laatsteActie > WACHT && !document.hidden) {
+        if (Math.abs(r.scrollLeft - gezet) > 2) pos = r.scrollLeft; // gebruiker heeft intussen gescrold
+        zet(pos + SNELHEID * dt);
+        var w = breedte(); if (w && pos >= 2 * w) zet(pos - w);
+      }
+      requestAnimationFrame(stap);
+    }
+    function start() { zet(breedte()); requestAnimationFrame(stap); }
+    if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+    setTimeout(function () { if (!pos) zet(breedte()); }, 300);
+
+    r.addEventListener("scroll", function () {
+      if (Math.abs(r.scrollLeft - gezet) > 2) actie();
+      clearTimeout(wrapTimer); wrapTimer = setTimeout(omslaan, 150);
+    }, { passive: true });
+    ["touchstart", "wheel", "keydown"].forEach(function (ev) { r.addEventListener(ev, actie, { passive: true }); });
+    r.addEventListener("touchend", actie, { passive: true });
+    r.addEventListener("mouseenter", function () { hover = true; });
+    r.addEventListener("mouseleave", function () { hover = false; actie(); });
+
+    // Slepen met de muis (op gsm doet de browser het swipen zelf)
+    var startX = 0, startScroll = 0, gesleept = false;
+    r.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      vast = true; gesleept = false; startX = e.clientX; startScroll = r.scrollLeft; actie();
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!vast) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 5 && !gesleept) { gesleept = true; r.classList.add("sleept"); }
+      r.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (!vast) return;
+      vast = false; r.classList.remove("sleept"); actie(); omslaan();
+    });
+    r.addEventListener("click", function (e) { // na slepen geen foto openen
+      if (gesleept) { e.stopPropagation(); e.preventDefault(); gesleept = false; }
+    }, true);
+    r.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+    function schuif(richting) {
+      actie();
+      var f = $(".foto", spoor), stapje = f ? f.getBoundingClientRect().width + parseFloat(getComputedStyle(f).marginRight) : 300;
+      r.scrollBy({ left: richting * stapje, behavior: "smooth" });
+    }
+    vorige.addEventListener("click", function () { schuif(-1); });
+    volgende.addEventListener("click", function () { schuif(1); });
   })();
 
   /* ---------- Fotoviewer ---------- */
