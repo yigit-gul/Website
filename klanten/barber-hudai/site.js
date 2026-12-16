@@ -5,8 +5,13 @@
   /* Na herladen altijd bovenaan beginnen (ook als er nog een #sectie in het adres staat) */
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  window.addEventListener("load", function () { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); });
+  // Gebruik "auto" ("instant" is geen geldige ScrollBehavior-waarde in alle Safari-versies).
+  function naarBoven() {
+    try { window.scrollTo({ top: 0, left: 0, behavior: "auto" }); }
+    catch (_) { window.scrollTo(0, 0); }
+  }
+  naarBoven();
+  window.addEventListener("load", naarBoven);
 
   var cfg = window.SITE_CONFIG || {};
   var DAGEN = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
@@ -243,7 +248,7 @@
     var hero = $(".hero"), video = $(".hero-video"), knop = $(".hero-pauze");
     if (!hero) return;
     var hv = cfg.heroVideo || {};
-    var mobiel = window.matchMedia("(max-width: 640px)").matches;
+    var mobiel = window.matchMedia ? window.matchMedia("(max-width: 640px)").matches : (window.innerWidth <= 640);
     var src = (mobiel && hv.mobiel) || hv.desktop || hv.mobiel;
     var gepauzeerd = false;
 
